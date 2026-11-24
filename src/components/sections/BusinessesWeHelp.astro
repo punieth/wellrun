@@ -1,0 +1,199 @@
+---
+import Container from '@components/ui/Container.astro';
+
+type BusinessKey = 'jewellery' | 'retail' | 'salon' | 'wholesale' | 'growing';
+
+interface BusinessCategory {
+  key: BusinessKey;
+  name: string;
+  detail: string;
+}
+
+const businesses: BusinessCategory[] = [
+  {
+    key: 'jewellery',
+    name: 'Independent jewellery stores',
+    detail:
+      'Managing high-trust customer enquiries, custom orders, repairs, and long-term repeat visits without losing track of details.',
+  },
+  {
+    key: 'retail',
+    name: 'Clothing and retail businesses',
+    detail:
+      'Keeping stock clear across sizes and seasons, keeping billing smooth at the counter, and staying connected with regular shoppers.',
+  },
+  {
+    key: 'salon',
+    name: 'Salons',
+    detail:
+      'Organizing appointments, staff schedules, repeat visits, and customer preferences without front-desk confusion.',
+  },
+  {
+    key: 'wholesale',
+    name: 'Distributors and wholesalers',
+    detail:
+      'Tracking dealer orders, dispatches, pending balances, and regular follow-ups without digging through scattered spreadsheets.',
+  },
+  {
+    key: 'growing',
+    name: 'Established small and medium businesses',
+    detail:
+      'Growing local businesses where daily operations have outgrown notebooks, phone calls, and one-person memory.',
+  },
+];
+---
+
+<section id="who-we-help" class="border-b border-line bg-surface py-18 sm:py-24">
+  <Container>
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+        Who we help
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl">
+        Built for independent and growing local businesses.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        We work with owners who already have a real business running and want their operations,
+        customer care, and daily systems to keep pace with their growth.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+      {
+        businesses.map((business) => {
+          const isWide = business.key === 'growing';
+          return (
+            <article
+              class:list={[
+                'flex flex-col justify-between p-6 sm:p-7',
+                isWide
+                  ? 'bg-cloud md:col-span-2 lg:col-span-2 lg:flex-row lg:items-center lg:gap-10'
+                  : 'bg-surface',
+              ]}
+            >
+              <div class:list={[isWide ? 'lg:flex-1' : '']}>
+                {/* Custom geometric brand motif per category */}
+                <div class="mb-5 flex items-center justify-between">
+                  {business.key === 'jewellery' && (
+                    <svg
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      class="h-12 w-12"
+                      aria-hidden="true"
+                    >
+                      <rect width="48" height="48" rx="4" fill="#F5F7FC" />
+                      <polygon
+                        points="16,13 32,13 38,21 24,36 10,21"
+                        stroke="#17212D"
+                        stroke-width="2"
+                        fill="#FFFFFF"
+                      />
+                      <line x1="10" y1="21" x2="38" y2="21" stroke="#174BE8" stroke-width="2" />
+                      <polyline
+                        points="16,13 21,21 24,36 27,21 32,13"
+                        stroke="#174BE8"
+                        stroke-width="1.5"
+                        fill="none"
+                      />
+                      <rect x="35" y="9" width="6" height="6" rx="1" fill="#C9F36A" />
+                    </svg>
+                  )}
+
+                  {business.key === 'retail' && (
+                    <svg
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      class="h-12 w-12"
+                      aria-hidden="true"
+                    >
+                      <rect width="48" height="48" rx="4" fill="#F5F7FC" />
+                      <path
+                        d="M15 11H27L35 19V37H15V11Z"
+                        fill="#FFFFFF"
+                        stroke="#17212D"
+                        stroke-width="2"
+                      />
+                      <circle cx="22" cy="18" r="2.5" fill="#174BE8" />
+                      <rect x="19" y="25" width="12" height="3" fill="#C9F36A" />
+                      <rect x="19" y="30" width="8" height="2" fill="#17212D" />
+                    </svg>
+                  )}
+
+                  {business.key === 'salon' && (
+                    <svg
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      class="h-12 w-12"
+                      aria-hidden="true"
+                    >
+                      <rect width="48" height="48" rx="4" fill="#F5F7FC" />
+                      <path
+                        d="M14 37V22C14 16.477 18.477 12 24 12C29.523 12 34 16.477 34 22V37H14Z"
+                        fill="#FFFFFF"
+                        stroke="#17212D"
+                        stroke-width="2"
+                      />
+                      <line x1="19" y1="22" x2="29" y2="17" stroke="#174BE8" stroke-width="2" />
+                      <line x1="19" y1="27" x2="26" y2="23.5" stroke="#174BE8" stroke-width="2" />
+                      <rect x="14" y="34" width="20" height="3" fill="#C9F36A" />
+                    </svg>
+                  )}
+
+                  {business.key === 'wholesale' && (
+                    <svg
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      class="h-12 w-12"
+                      aria-hidden="true"
+                    >
+                      <rect width="48" height="48" rx="4" fill="#F5F7FC" />
+                      <rect x="10" y="24" width="13" height="13" fill="#174BE8" />
+                      <rect x="25" y="24" width="13" height="13" fill="#FFFFFF" stroke="#17212D" stroke-width="2" />
+                      <rect x="17" y="10" width="14" height="12" fill="#FFFFFF" stroke="#17212D" stroke-width="2" />
+                      <rect x="17" y="10" width="14" height="4" fill="#C9F36A" />
+                    </svg>
+                  )}
+
+                  {business.key === 'growing' && (
+                    <svg
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      class="h-12 w-12"
+                      aria-hidden="true"
+                    >
+                      <rect width="48" height="48" rx="4" fill="#17212D" />
+                      <rect x="10" y="28" width="7" height="10" fill="#F5F7FC" fill-opacity="0.5" />
+                      <rect x="20.5" y="21" width="7" height="17" fill="#174BE8" />
+                      <rect x="31" y="12" width="7" height="26" fill="#C9F36A" />
+                    </svg>
+                  )}
+                </div>
+
+                <h3 class="font-display text-lg font-bold leading-snug text-ink">
+                  {business.name}
+                </h3>
+                <p class="mt-2.5 text-sm leading-[1.68] text-ink-muted">
+                  {business.detail}
+                </p>
+              </div>
+
+              {isWide && (
+                <div
+                  class="mt-6 hidden shrink-0 rounded-[4px] border border-line bg-surface p-5 lg:mt-0 lg:block lg:w-56"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 180 76" fill="none" class="h-18 w-full">
+                    <rect x="0" y="52" width="34" height="24" fill="#D8E0F0" />
+                    <rect x="46" y="38" width="34" height="38" fill="#17212D" />
+                    <rect x="92" y="22" width="34" height="54" fill="#174BE8" />
+                    <rect x="138" y="6" width="42" height="70" fill="#C9F36A" />
+                  </svg>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>

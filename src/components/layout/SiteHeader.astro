@@ -1,0 +1,65 @@
+---
+import Container from '@components/ui/Container.astro';
+import MobileNav from '@components/react/MobileNav';
+import type { NavItem } from '@components/react/MobileNav';
+
+const navItems: NavItem[] = [
+  { label: 'What we do', href: '/#what-we-do' },
+  { label: 'Who we help', href: '/#who-we-help' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'About', href: '/#about' },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-cloud/15 bg-brand">
+  <Container class="flex h-20 items-center justify-between gap-6">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 text-cloud transition-opacity duration-150 hover:opacity-90 focus-visible:outline-lime"
+      aria-label="Wellrun home"
+    >
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-ink"
+        aria-hidden="true"
+      >
+        <span class="flex flex-col items-center gap-0.5">
+          <span class="font-display text-xs font-extrabold leading-none text-cloud">W</span>
+          <span class="h-[2.5px] w-4 bg-lime"></span>
+        </span>
+      </span>
+      <span class="font-display text-xl font-extrabold tracking-[-0.03em] text-cloud">
+        Wellrun
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex md:items-center md:gap-8">
+      <ul class="flex items-center gap-7">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm font-medium text-cloud/85 transition-colors duration-150 hover:text-cloud focus-visible:outline-lime"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/#start-conversation"
+        class="inline-flex items-center justify-center rounded-[4px] bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-lime"
+      >
+        Let&rsquo;s talk
+      </a>
+    </nav>
+
+    <MobileNav
+      client:media="(max-width: 767px)"
+      items={navItems}
+      ctaLabel="Let's talk about your business"
+      ctaHref="/#start-conversation"
+    />
+  </Container>
+</header>

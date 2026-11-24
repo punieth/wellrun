@@ -1,0 +1,33 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'lime' | 'dark' | 'outline' | 'outline-light';
+  class?: string;
+}
+
+const { href, variant = 'primary', class: className = '' } = Astro.props;
+
+const variantStyles: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'bg-brand text-cloud border border-brand hover:bg-brand-dark hover:border-brand-dark',
+  lime:
+    'bg-lime text-ink border border-lime hover:bg-lime-hover hover:border-lime-hover',
+  dark:
+    'bg-ink text-cloud border border-ink hover:bg-brand hover:border-brand',
+  outline:
+    'bg-transparent text-ink border border-line hover:border-ink',
+  'outline-light':
+    'bg-transparent text-cloud border border-cloud/35 hover:border-cloud',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-[4px] px-5 py-3 text-sm font-semibold tracking-[-0.005em] transition-colors duration-150',
+    variantStyles[variant],
+    className,
+  ]}
+>
+  <slot />
+</a>

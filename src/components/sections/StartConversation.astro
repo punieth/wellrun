@@ -1,0 +1,53 @@
+---
+import Container from '@components/ui/Container.astro';
+import ConversationStarter from '@components/react/ConversationStarter';
+
+const firstChatPoints = [
+  'A 20–30 minute plain conversation about how your business runs today.',
+  'No sales presentation and no pressure to buy software you do not need.',
+  'Honest feedback on what is worth fixing first—and whether Wellrun is the right fit.',
+];
+---
+
+<section id="start-conversation" class="bg-brand py-18 text-cloud sm:py-24">
+  <Container>
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-lime">
+          Start a conversation
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.08] text-cloud sm:text-4xl lg:text-[2.75rem]">
+          Let&rsquo;s talk about your business.
+        </h2>
+        <p class="mt-5 max-w-[48ch] text-base leading-[1.7] text-cloud/90">
+          You don&rsquo;t need a technical brief or a list of software features to get started.
+          Tell us what slows your team down or takes too much of your personal time, and
+          we&rsquo;ll look at it together.
+        </p>
+
+        <div class="mt-8 border-t border-cloud/20 pt-6">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-lime">
+            What a first conversation looks like
+          </p>
+          <ul class="mt-4 space-y-3">
+            {
+              firstChatPoints.map((point) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-cloud/90">
+                  <span
+                    class="mt-2 h-2 w-2 shrink-0 bg-lime"
+                    aria-hidden="true"
+                  ></span>
+                  <span>{point}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <ConversationStarter client:visible />
+      </div>
+    </div>
+  </Container>
+</section>

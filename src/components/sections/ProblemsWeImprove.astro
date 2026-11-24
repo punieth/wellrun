@@ -1,0 +1,81 @@
+---
+import Container from '@components/ui/Container.astro';
+
+const problems = [
+  {
+    number: '01',
+    title: 'Customer enquiries slip through on busy days',
+    detail:
+      'Walk-ins, WhatsApp messages, and phone calls come in from everywhere, and good prospects are forgotten once the counter gets crowded.',
+  },
+  {
+    number: '02',
+    title: 'Billing, stock, and orders live in separate places',
+    detail:
+      'Checking what is in stock, what was promised, or what is pending means asking three people or flipping through registers and spreadsheets.',
+  },
+  {
+    number: '03',
+    title: 'Too much depends on the owner being physically present',
+    detail:
+      'Routine approvals, customer history, and daily follow-ups sit in your head instead of a clear system your staff can follow reliably.',
+  },
+  {
+    number: '04',
+    title: 'Staff spend hours on repetitive manual work',
+    detail:
+      'Re-entering the same details, chasing reminders, and updating daily lists manually slows down the team and creates avoidable mistakes.',
+  },
+  {
+    number: '05',
+    title: 'Getting a clear picture of the business takes too long',
+    detail:
+      'Seeing daily sales, repeat customers, pending orders, or overdue payments should take minutes, not an entire Sunday afternoon.',
+  },
+  {
+    number: '06',
+    title: 'Existing software does not match how you actually work',
+    detail:
+      'Generic tools often feel bloated or rigid, so teams quietly go back to paper and WhatsApp within a few weeks.',
+  },
+];
+---
+
+<section id="problems" class="border-b border-line bg-cloud py-18 sm:py-24">
+  <Container>
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+          Problems we improve
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl">
+          Everyday friction that quietly holds a business back.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">
+          Most operational problems are not dramatic crises. They are small, repeated delays in
+          billing, follow-ups, stock visibility, and staff handoffs that add up every week.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {
+            problems.map((problem) => (
+              <article class="border-t border-line pt-5">
+                <p class="font-display text-xs font-extrabold tracking-[0.12em] text-brand">
+                  {problem.number}
+                </p>
+                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-ink">
+                  {problem.title}
+                </h3>
+                <p class="mt-2 text-sm leading-[1.68] text-ink-muted">
+                  {problem.detail}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
