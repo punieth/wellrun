@@ -1,18 +1,26 @@
 ---
 import Container from '@components/ui/Container.astro';
+import { contactConfig } from '@/config/contact';
 
-const commitments = [
+const practiceOverview = [
   {
-    title: 'Processes before software',
-    body: 'Not every problem needs a new tool. If fixing a daily routine solves the issue faster and cleaner, we start there.',
+    label: 'Based in',
+    value: contactConfig.location,
   },
   {
-    title: 'Direct, plain-spoken collaboration',
-    body: 'No layers of account managers or technical jargon—you work directly with the person understanding your business and building the solution.',
+    label: 'Capabilities',
+    value:
+      'Process improvement, software integrations, workflow automation, practical AI workflows, and focused custom software.',
   },
   {
-    title: 'Built for everyday use',
-    body: 'Whether it is reorganizing workflows or implementing practical technology, the goal is something your team can actually rely on every day.',
+    label: 'How we work',
+    value:
+      'Start by understanding how operations actually run, then choose the simplest combination of process change and technology that solves the problem.',
+  },
+  {
+    label: 'What we avoid',
+    value:
+      'Advice-only decks that sit unread, unnecessary software subscriptions, and forcing automation or AI where a simpler fix works better.',
   },
 ];
 ---
@@ -20,51 +28,53 @@ const commitments = [
 <section id="about" class="border-b border-line bg-cloud py-18 sm:py-24">
   <Container>
     <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-7">
         <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">
           About Wellrun
         </p>
         <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl">
-          Built by someone who understands technology and wants to solve real business problems.
+          A technical perspective on everyday business problems.
         </h2>
         <div class="mt-5 space-y-4 text-base leading-[1.7] text-ink-muted">
           <p>
-            After around nine years of software engineering, I wanted to work closer to the
-            problems businesses actually face rather than simply building software from
-            specifications.
+            Wellrun brings software engineering experience across different companies together with
+            a practical understanding of how businesses operate. We look beyond the obvious request
+            to uncover the root causes behind repeated work, missed opportunities, and disconnected
+            information.
           </p>
           <p>
-            Not every problem needs another software tool. Sometimes a process needs fixing.
-            Sometimes the right technology makes a real difference. Sometimes it takes both.
+            From there, we find practical ways to make daily work simpler—using better processes,
+            existing software, integrations, automation, AI, and focused custom-built solutions
+            where they genuinely make sense.
           </p>
           <p>
-            Wellrun exists to understand what&rsquo;s actually happening in your business, figure
-            out what would genuinely help, and work with you to make it happen.
+            Technology is how we implement improvements, not a product we try to force onto every
+            business. The goal is always clearer operations and systems your team can rely on.
           </p>
         </div>
       </div>
 
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-5">
         <div class="rounded-[4px] border border-line bg-surface">
           <div class="border-b border-line px-6 py-4">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-ink">
-              How we approach the work
+              Practice overview
             </p>
           </div>
-          <div class="divide-y divide-line">
+          <dl class="divide-y divide-line">
             {
-              commitments.map((item) => (
-                <div class="border-l-4 border-l-brand px-6 py-5">
-                  <h3 class="font-display text-base font-bold text-ink">
-                    {item.title}
-                  </h3>
-                  <p class="mt-1.5 text-sm leading-[1.65] text-ink-muted">
-                    {item.body}
-                  </p>
+              practiceOverview.map((item) => (
+                <div class="px-6 py-4">
+                  <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-brand">
+                    {item.label}
+                  </dt>
+                  <dd class="mt-1 text-sm leading-[1.6] text-ink">
+                    {item.value}
+                  </dd>
                 </div>
               ))
             }
-          </div>
+          </dl>
         </div>
       </div>
     </div>

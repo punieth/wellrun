@@ -1,12 +1,22 @@
 ---
 import Container from '@components/ui/Container.astro';
 import ConversationStarter from '@components/react/ConversationStarter';
+import {
+  contactConfig,
+  getEmailLink,
+  getPhoneLink,
+  getWhatsAppLink,
+} from '@/config/contact';
 
 const firstChatPoints = [
   'A 20–30 minute plain conversation about how your business runs today.',
   'No sales presentation and no pressure to buy software you do not need.',
   'Honest feedback on what is worth fixing first—and whether Wellrun is the right fit.',
 ];
+
+const directWhatsAppHref = getWhatsAppLink();
+const directEmailHref = getEmailLink({ subject: 'Conversation about my business' });
+const directPhoneHref = getPhoneLink();
 ---
 
 <section id="start-conversation" class="bg-brand py-18 text-cloud sm:py-24">
@@ -42,6 +52,78 @@ const firstChatPoints = [
               ))
             }
           </ul>
+        </div>
+
+        <div class="mt-8 border-t border-cloud/20 pt-6">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-lime">
+            Direct contact
+          </p>
+          <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+            {
+              directWhatsAppHref && contactConfig.whatsappDisplay ? (
+                <div>
+                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
+                    WhatsApp
+                  </dt>
+                  <dd class="mt-1">
+                    <a
+                      href={directWhatsAppHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
+                    >
+                      {contactConfig.whatsappDisplay}
+                    </a>
+                  </dd>
+                </div>
+              ) : null
+            }
+
+            {
+              directEmailHref && contactConfig.email ? (
+                <div>
+                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
+                    Email
+                  </dt>
+                  <dd class="mt-1">
+                    <a
+                      href={directEmailHref}
+                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
+                    >
+                      {contactConfig.email}
+                    </a>
+                  </dd>
+                </div>
+              ) : null
+            }
+
+            {
+              directPhoneHref && contactConfig.whatsappDisplay ? (
+                <div>
+                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
+                    Phone
+                  </dt>
+                  <dd class="mt-1">
+                    <a
+                      href={directPhoneHref}
+                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
+                    >
+                      {contactConfig.whatsappDisplay}
+                    </a>
+                  </dd>
+                </div>
+              ) : null
+            }
+
+            <div>
+              <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
+                Location
+              </dt>
+              <dd class="mt-1 inline-flex min-h-[36px] items-center text-sm font-medium text-cloud/90">
+                {contactConfig.location}
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 
