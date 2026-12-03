@@ -1,5 +1,6 @@
 ---
 import Container from '@components/ui/Container.astro';
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import {
   contactConfig,
   getEmailLink,
@@ -10,11 +11,10 @@ import {
 const year = new Date().getFullYear();
 
 const footerLinks = [
+  { label: 'Problems', href: '/#problems' },
   { label: 'What we do', href: '/#what-we-do' },
-  { label: 'Who we help', href: '/#who-we-help' },
-  { label: 'How it works', href: '/#how-it-works' },
-  { label: 'About', href: '/#about' },
-  { label: 'Start a conversation', href: '/#start-conversation' },
+  { label: 'How we work', href: '/#how-we-work' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const whatsappHref = getWhatsAppLink();
@@ -28,23 +28,13 @@ const phoneHref = getPhoneLink();
       <div class="md:col-span-5">
         <a
           href="/"
-          class="inline-flex items-center gap-2.5 text-cloud focus-visible:outline-lime"
+          class="inline-flex items-center text-cloud transition-opacity duration-150 hover:opacity-90 focus-visible:outline-lime"
+          aria-label="wellrun home"
         >
-          <span
-            class="flex h-7 w-7 items-center justify-center rounded-[4px] bg-brand"
-            aria-hidden="true"
-          >
-            <span class="flex flex-col items-center gap-0.5">
-              <span class="font-display text-[11px] font-extrabold leading-none text-cloud">W</span>
-              <span class="h-[2px] w-3.5 bg-lime"></span>
-            </span>
-          </span>
-          <span class="font-display text-lg font-extrabold tracking-[-0.03em] text-cloud">
-            Wellrun
-          </span>
+          <BrandLogo class="text-[1.45rem]" />
         </a>
         <p class="mt-3 max-w-sm text-sm leading-relaxed text-cloud/75">
-          Practical business improvement and technology partner for independent and growing businesses.
+          Business improvement and technology partner.
         </p>
       </div>
 
@@ -117,7 +107,7 @@ const phoneHref = getPhoneLink();
     </div>
 
     <div class="mt-10 flex flex-col gap-2 border-t border-cloud/10 pt-6 text-xs text-cloud/60 sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; {year} Wellrun. All rights reserved.</p>
+      <p>&copy; {year} wellrun. All rights reserved.</p>
       <p>Better processes. Practical technology.</p>
     </div>
   </Container>

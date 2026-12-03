@@ -1,8 +1,8 @@
 /**
- * Centralized contact and practice configuration for Wellrun.
+ * Centralized contact and practice configuration for wellrun.
  *
- * All contact links across the website (ConversationStarter, StartConversation,
- * SiteFooter) read from this single source of truth.
+ * All contact links across the website (StartConversation and SiteFooter)
+ * read from this single source of truth.
  */
 export interface ContactConfig {
   businessName: string;
@@ -18,7 +18,7 @@ export interface ContactConfig {
 }
 
 export const contactConfig: ContactConfig = {
-  businessName: 'Wellrun',
+  businessName: 'wellrun',
   location: 'Bengaluru, India',
   whatsappNumber: '919459593232',
   whatsappDisplay: '+91 94595 93232',

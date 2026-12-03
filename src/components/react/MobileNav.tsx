@@ -59,7 +59,7 @@ export default function MobileNav({ items, ctaLabel, ctaHref }: MobileNavProps) 
         aria-controls={panelId}
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2 rounded-[4px] border border-cloud/35 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-cloud transition-colors duration-150 hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+        className="inline-flex items-center gap-2 rounded-[4px] border border-cloud/35 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-cloud transition-[color,background-color,border-color,transform] duration-150 hover:border-lime hover:text-lime active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
       >
         <span>{open ? 'Close' : 'Menu'}</span>
       </button>
@@ -87,7 +87,7 @@ export default function MobileNav({ items, ctaLabel, ctaHref }: MobileNavProps) 
             <a
               href={ctaHref}
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center rounded-[4px] bg-lime px-4 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover"
+              className="flex w-full items-center justify-center rounded-[4px] bg-lime px-4 py-3 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 hover:bg-lime-hover active:scale-[0.97]"
             >
               {ctaLabel}
             </a>

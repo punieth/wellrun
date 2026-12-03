@@ -1,0 +1,270 @@
+/* Unboxed dark Stageshow product shot sitting directly on #17212D ground. */
+.hw-dh {
+  & .ss-stage {
+    overflow: hidden;
+    background: transparent;
+    --ss-canvas: #1a2533;
+    --ss-chrome: #1c2735;
+    --ss-surface: #1f2c3c;
+    --ss-line: rgba(255, 255, 255, 0.08);
+    --ss-line-faint: rgba(255, 255, 255, 0.06);
+    --ss-text-strong: #f5f7fc;
+    --ss-text: rgba(245, 247, 252, 0.68);
+    --ss-text-faint: rgba(245, 247, 252, 0.44);
+    --ss-icon-faint: rgba(245, 247, 252, 0.44);
+    --ss-success: #c9f36a;
+    --ss-success-soft: rgba(201, 243, 106, 0.14);
+    --ss-success-text: #c9f36a;
+    --ss-font: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .hw-win {
+    position: absolute;
+    top: 20px;
+    left: 108px;
+    width: 572px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+
+  .hw-side {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 14px 10px;
+  }
+
+  .hw-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: var(--ss-radius-sm);
+  }
+
+  .hw-nav[data-active] {
+    background: var(--ss-ink-1);
+  }
+
+  .hw-body {
+    min-height: 430px;
+    padding: 20px 64px 0 24px;
+    background: var(--ss-surface);
+  }
+
+  .hw-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .hw-title {
+    margin: 0;
+    color: var(--ss-text-strong);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .hw-proj {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ss-text);
+    font-size: 12px;
+  }
+
+  .hw-list {
+    border-top: 1px solid var(--ss-line-faint);
+  }
+
+  .hw-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 88px 34px;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    white-space: nowrap;
+  }
+
+  .hw-lines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .hw-msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    color: var(--ss-text-strong);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .hw-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 16px;
+    color: var(--ss-text);
+    font-size: 12px;
+  }
+
+  .hw-meta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .hw-meta svg {
+    color: #7d8da1;
+  }
+
+  .hw-when {
+    color: var(--ss-text-faint);
+  }
+
+  .hw-current {
+    padding: 1px 7px;
+    border: 1px solid var(--ss-line);
+    border-radius: var(--ss-radius-pill);
+    color: var(--ss-text);
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    will-change: transform;
+  }
+
+  .hw-current[data-on] {
+    opacity: 1;
+  }
+
+  .hw-badge {
+    justify-self: start;
+  }
+
+  .hw-badge .ss-spinner {
+    flex-shrink: 0;
+  }
+
+  .hw-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hw-badge--old {
+    color: var(--ss-text);
+  }
+
+  .hw-time {
+    justify-self: end;
+    color: var(--ss-text);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hw-row--filler > .ss-bar:last-child {
+    justify-self: end;
+  }
+
+  .hw-lines .ss-bar {
+    max-width: 100%;
+  }
+
+  .hw-mark {
+    display: grid;
+    place-items: center;
+    width: 8px;
+    height: 8px;
+  }
+
+  .hw-mark > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .hw-mark[data-ready] .ss-spinner,
+  .hw-mark:not([data-ready]) .dh-dot,
+  .hw-mark:not([data-ready]) .hw-dot {
+    opacity: 0;
+  }
+
+  .hw-label {
+    display: grid;
+    justify-items: start;
+    transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hw-word {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.14s ease;
+  }
+
+  .hw-word[data-on] {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.12s;
+  }
+
+  .hw-label[data-shrink] {
+    transition-delay: 0.1s;
+  }
+
+  /* ---- Straddling Terminal Satellite ---- */
+
+  .hw-sat {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: 214px;
+    --ss-term-bg: #111923;
+    --ss-term-path: #7ba3f5;
+    --ss-term-sigil: #c9f36a;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 20px 36px -12px rgb(0 0 0 / 0.65);
+  }
+
+  .hw-sat-out {
+    min-height: 20px;
+  }
+
+  .hw-sat-dim {
+    color: rgba(245, 247, 252, 0.56);
+  }
+
+  .hw-sat-ok {
+    color: #c9f36a;
+  }
+
+  /* ---- Compact (below 560) ---- */
+
+  & .ss-stage[data-layout='compact'] .hw-win {
+    top: 16px;
+    left: 16px;
+    width: 392px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hw-body {
+    padding: 16px 66px 0 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hw-row {
+    grid-template-columns: minmax(0, 1fr) 82px 28px;
+    gap: 10px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hw-when,
+  & .ss-stage[data-layout='compact'] .hw-current {
+    display: none;
+  }
+}

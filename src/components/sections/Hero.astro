@@ -3,35 +3,30 @@ import Container from '@components/ui/Container.astro';
 import Button from '@components/ui/Button.astro';
 ---
 
-<section id="top" class="bg-brand text-cloud">
-  <Container class="py-14 sm:py-20 lg:py-24">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-      <div class="lg:col-span-7">
-        <p class="inline-flex items-center gap-2.5 rounded-[4px] bg-ink/25 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-lime">
-          <span class="h-2 w-2 rounded-full bg-lime" aria-hidden="true"></span>
-          <span>Business improvement &amp; technology partner</span>
-        </p>
-
-        <h1 class="mt-6 font-display text-[clamp(2.35rem,5.2vw,4.35rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-cloud">
+<section id="top">
+  <div class="bg-brand text-cloud">
+    <Container class="py-12 sm:py-16 lg:py-20">
+      <div class="max-w-3xl">
+        <h1 class="font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-cloud">
           Fix what slows your business down.
         </h1>
 
-        <p class="mt-6 max-w-[54ch] text-base leading-[1.7] text-cloud/90 sm:text-lg sm:leading-[1.65]">
-          We help businesses uncover operational problems and solve them through better processes,
-          practical software, automation, and AI. From customer follow-ups to tracking orders and
-          stock, we make daily work simpler to run.
+        <p class="mt-5 max-w-[58ch] text-base leading-[1.7] text-cloud/90 sm:text-lg sm:leading-[1.65]">
+          Lost enquiries, stuck cash, and daily work that depends on you being everywhere at once
+          quietly cap how big your business can grow. We help owners redesign how everyday
+          operations run using simpler routines, connected software, automation, and AI.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9 sm:gap-4">
+        <div class="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
           <Button
-            href="#start-conversation"
+            href="#contact"
             variant="lime"
             class="focus-visible:outline-lime"
           >
             Talk about your business
           </Button>
           <Button
-            href="#how-it-works"
+            href="#how-we-work"
             variant="outline-light"
             class="focus-visible:outline-lime"
           >
@@ -39,72 +34,88 @@ import Button from '@components/ui/Button.astro';
           </Button>
         </div>
       </div>
+    </Container>
+  </div>
 
-      <div class="lg:col-span-5">
-        <figure
-          class="overflow-hidden rounded-[4px] border border-cloud/15 bg-ink text-cloud"
-          aria-label="Brand visual showing the shift from business friction to better ways of working"
-        >
-          {/* Stage 1: Business friction */}
-          <div class="border-b border-cloud/15 px-6 py-7 sm:px-8">
-            <p class="font-display text-lg font-bold tracking-[-0.02em] text-cloud/85">
-              Business friction
-            </p>
-            <svg
-              viewBox="0 0 360 64"
-              fill="none"
-              class="mt-5 h-14 w-full"
-              aria-hidden="true"
-            >
-              <rect x="0" y="10" width="96" height="8" rx="1" fill="#F5F7FC" fill-opacity="0.28" transform="rotate(-4 0 10)" />
-              <rect x="86" y="34" width="118" height="8" rx="1" fill="#F5F7FC" fill-opacity="0.22" transform="rotate(5 86 34)" />
-              <rect x="198" y="8" width="84" height="8" rx="1" fill="#F5F7FC" fill-opacity="0.34" transform="rotate(-7 198 8)" />
-              <rect x="256" y="42" width="102" height="8" rx="1" fill="#F5F7FC" fill-opacity="0.2" transform="rotate(-3 256 42)" />
-              <rect x="18" y="46" width="54" height="8" rx="1" fill="#F5F7FC" fill-opacity="0.16" transform="rotate(6 18 46)" />
-              <rect x="150" y="16" width="38" height="8" rx="1" fill="#174BE8" />
-            </svg>
-          </div>
+  <div class="border-b border-line bg-[#F2F2EA]">
+    <Container class="py-10 sm:py-14 lg:py-16">
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">
+            One connected operation
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+            Every room of your business, running on one custom system.
+          </h2>
+        </div>
 
-          {/* Stage 2: Electric-blue transition band */}
-          <div class="border-b border-cloud/15 bg-brand px-6 py-3.5 sm:px-8 sm:py-4">
-            <div class="flex items-center justify-center">
-              <svg
-                viewBox="0 0 40 40"
-                fill="none"
-                class="h-7 w-7 shrink-0"
-                aria-hidden="true"
-              >
-                <rect width="40" height="40" rx="2" fill="#C9F36A" />
-                <path
-                  d="M20 11V28M20 28L13 21M20 28L27 21"
-                  stroke="#17212D"
-                  stroke-width="3"
-                  stroke-linecap="square"
-                />
-              </svg>
-            </div>
-          </div>
-
-          {/* Stage 3: Better ways of working */}
-          <div class="bg-ink px-6 py-7 sm:px-8">
-            <p class="font-display text-lg font-bold tracking-[-0.02em] text-lime">
-              Better ways of working
-            </p>
-            <svg
-              viewBox="0 0 360 64"
-              fill="none"
-              class="mt-5 h-14 w-full"
-              aria-hidden="true"
-            >
-              <rect x="0" y="6" width="360" height="10" rx="1" fill="#C9F36A" />
-              <rect x="0" y="27" width="292" height="10" rx="1" fill="#F5F7FC" />
-              <rect x="304" y="27" width="56" height="10" rx="1" fill="#174BE8" />
-              <rect x="0" y="48" width="224" height="10" rx="1" fill="#F5F7FC" fill-opacity="0.72" />
-              <rect x="236" y="48" width="124" height="10" rx="1" fill="#174BE8" />
-            </svg>
-          </div>
-        </figure>
+        <p class="text-sm leading-[1.7] text-ink-muted sm:text-[0.95rem] lg:col-span-6">
+          From the front counter and floor desks to stock racks, dispatch, and the owner's desk
+          upstairs — we build the custom software, AI agents, and workflows that tie every handoff
+          together.
+        </p>
       </div>
-    </div>
-  </Container>
+
+      <img
+        src="/wellrun-1.jpeg"
+        width="1376"
+        height="768"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        alt="Isometric cutaway of a single business showing its front reception counter, staff workstations, inventory racks, loading bay, and upstairs management room."
+        class="mx-auto mt-6 block h-auto w-full max-w-[70rem] sm:mt-8"
+      />
+
+      <div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/12 pt-6 sm:mt-8 sm:pt-7 lg:grid-cols-4 lg:gap-x-8">
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.06em] text-brand tabular-nums">
+            01
+          </p>
+          <h3 class="mt-1 font-display text-sm font-bold text-ink">
+            Front counter
+          </h3>
+          <p class="mt-1 text-xs leading-[1.6] text-ink-muted sm:text-[0.8125rem]">
+            Walk-ins, calls &amp; WhatsApp leads logged and followed up automatically.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.06em] text-brand tabular-nums">
+            02
+          </p>
+          <h3 class="mt-1 font-display text-sm font-bold text-ink">
+            Staff desks
+          </h3>
+          <p class="mt-1 text-xs leading-[1.6] text-ink-muted sm:text-[0.8125rem]">
+            Jobs, quotes, and billing handled from one shared custom workspace.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.06em] text-brand tabular-nums">
+            03
+          </p>
+          <h3 class="mt-1 font-display text-sm font-bold text-ink">
+            Stock &amp; dispatch
+          </h3>
+          <p class="mt-1 text-xs leading-[1.6] text-ink-muted sm:text-[0.8125rem]">
+            Live inventory, packing, and delivery updates synced to the floor.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.06em] text-brand tabular-nums">
+            04
+          </p>
+          <h3 class="mt-1 font-display text-sm font-bold text-ink">
+            Owner's room
+          </h3>
+          <p class="mt-1 text-xs leading-[1.6] text-ink-muted sm:text-[0.8125rem]">
+            Real-time dashboard for cash collected, bottlenecks, and exceptions.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </div>
 </section>

@@ -1,0 +1,551 @@
+/* Scoped stylesheet for Wellrun's bespoke 5-tile Bento. */
+.wellrun-bento {
+  --pad: 24px;
+  --gap: 16px;
+  --tile: #eef2fa;
+  --ink: #17212d;
+  --ink-2: #4a5568;
+  --accent: #174be8;
+  --lime: #c9f36a;
+  container-type: inline-size;
+  box-sizing: border-box;
+  font-family: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  & .wb-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 400px 336px 320px 320px 320px;
+    grid-template-areas: 'hero' 'log' 'brief' 'status' 'sync';
+  }
+
+  @container (min-width: 640px) {
+    & .wb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 374px 324px 324px;
+      grid-template-areas: 'hero hero' 'log brief' 'status sync';
+    }
+  }
+
+  @container (min-width: 920px) {
+    & .wb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 374px 320px;
+      grid-template-areas: 'hero hero log' 'brief status sync';
+    }
+  }
+
+  /* ---- Tile frame ---- */
+
+  & .wb-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #d8e0f0;
+    background: var(--tile);
+  }
+
+  & .wb-tile[data-dark] {
+    border-color: #17212d;
+    background: #17212d;
+  }
+
+  & .wb-tile--hero { grid-area: hero; }
+  & .wb-tile--log { grid-area: log; }
+  & .wb-tile--brief { grid-area: brief; }
+  & .wb-tile--status { grid-area: status; }
+  & .wb-tile--sync { grid-area: sync; }
+
+  & .wb-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 340px;
+    margin: 0;
+    padding: 22px var(--pad) 0;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: -0.012em;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  & .wb-copy b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  & .wb-tile[data-dark] .wb-copy {
+    color: rgba(245, 247, 252, 0.72);
+  }
+
+  & .wb-tile[data-dark] .wb-copy b {
+    color: #f5f7fc;
+  }
+
+  & .wb-tile--hero .wb-copy {
+    max-width: 520px;
+  }
+
+  & .wb-picture {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  & .wb-stage .ss-stage {
+    overflow: hidden;
+    background: transparent;
+    --ss-accent: #174be8;
+    --ss-text-strong: #17212d;
+    --ss-text: #4a5568;
+    --ss-line: #d8e0f0;
+    --ss-canvas: #f5f7fc;
+    --ss-surface: #ffffff;
+    --ss-font: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  & .wb-stage--dark .ss-stage {
+    --ss-accent: #c9f36a;
+    --ss-text-strong: #f5f7fc;
+    --ss-text: rgba(245, 247, 252, 0.72);
+    --ss-line: rgba(245, 247, 252, 0.14);
+    --ss-surface: #1e2937;
+    --ss-canvas: #101822;
+  }
+
+  /* ---- 1. Hero UI (AI Intake Agent) ---- */
+
+  & .wb-window {
+    position: absolute;
+    top: 16px;
+    left: var(--pad);
+    width: calc(100% + var(--pad));
+    height: 350px;
+    --ss-canvas: #ffffff;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  & .wb-window--compact {
+    left: 16px;
+    width: calc(100% + 16px);
+    height: 330px;
+  }
+
+  & .wb-agent-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px calc(20px + var(--pad)) 16px 20px;
+  }
+
+  & .wb-window--compact .wb-agent-body {
+    padding: 12px calc(16px + 16px) 12px 14px;
+  }
+
+  & .wb-enquiry-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #f5f7fc;
+    border: 1px solid #d8e0f0;
+  }
+
+  & .wb-enquiry-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  & .wb-enquiry-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .wb-enquiry-time {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .wb-enquiry-msg {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  & .wb-agent-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  & .wb-agent-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #e6ecf8;
+    opacity: 0.55;
+    transition: opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  & .wb-agent-row[data-on] {
+    opacity: 1;
+    border-color: #d8e0f0;
+    background: #fbfcff;
+  }
+
+  & .wb-agent-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .wb-agent-val {
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ---- 2. Dark Tile (Scheduled Agents Log) ---- */
+
+  & .wb-log-panel {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: -10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 16px 26px;
+    border-radius: 10px 10px 0 0;
+    background: #101822;
+    border: 1px solid rgba(245, 247, 252, 0.14);
+  }
+
+  & .wb-log-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  & .wb-log-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--lime);
+  }
+
+  & .wb-log-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f5f7fc;
+  }
+
+  & .wb-log-tag {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(201, 243, 106, 0.14);
+    color: var(--lime);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  & .wb-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  & .wb-log-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #1a2431;
+    border: 1px solid rgba(245, 247, 252, 0.08);
+    opacity: 0.6;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+  }
+
+  & .wb-log-row[data-done] {
+    opacity: 1;
+    border-color: rgba(201, 243, 106, 0.25);
+  }
+
+  & .wb-log-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .wb-log-task {
+    font-size: 12px;
+    color: #f5f7fc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .wb-log-check {
+    --ss-accent: #c9f36a;
+  }
+
+  /* ---- 3. Phone Notification (Daily brief) ---- */
+
+  & .wb-phone-wrap {
+    display: flex;
+    justify-content: center;
+    padding-top: 14px;
+    transform: translateY(10px);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & .wb-phone-wrap[data-on] {
+    transform: translateY(0);
+  }
+
+  & .wb-phone {
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  /* ---- 4. Custom Order Pipeline ---- */
+
+  & .wb-job {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: -12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 16px 26px;
+    border-radius: 10px 10px 0 0;
+    background: #ffffff;
+    border: 1px solid #d8e0f0;
+    box-shadow: var(--ss-shadow-ground);
+  }
+
+  & .wb-job-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  & .wb-job-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  & .wb-job-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .wb-job-sub {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  & .wb-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #f5f7fc;
+    border: 1px solid #e6ecf8;
+  }
+
+  & .wb-step-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  & .wb-step-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background-color 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  & .wb-step-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 3px solid rgba(201, 243, 106, 0.7);
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+  }
+
+  & .wb-step-node[data-reached] .wb-step-dot {
+    background: var(--accent);
+  }
+
+  & .wb-step-node[data-active] .wb-step-dot {
+    background: #15803d;
+  }
+
+  & .wb-step-node[data-active] .wb-step-dot::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  & .wb-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  & .wb-step-node[data-reached] .wb-step-label {
+    color: var(--ink);
+  }
+
+  & .wb-job-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eef2fa;
+  }
+
+  & .wb-job-meta {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  /* ---- 5. Live Workflow Sync (Connector) ---- */
+
+  & .wb-order {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #d8e0f0;
+    box-shadow: var(--ss-shadow-card);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: border-color 0.25s ease;
+  }
+
+  & .wb-order[data-on] {
+    border-color: var(--accent);
+  }
+
+  & .wb-order-code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(23, 75, 232, 0.1);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .wb-targets {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  & .wb-target {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 33px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #d8e0f0;
+    box-shadow: var(--ss-shadow-card);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: border-color 0.25s ease;
+  }
+
+  & .wb-target[data-on] {
+    border-color: rgba(23, 75, 232, 0.35);
+  }
+
+  & .wb-target-icon {
+    flex: none;
+    color: var(--accent);
+  }
+
+  & .wb-target-label {
+    white-space: nowrap;
+  }
+
+  & .wb-target-delta {
+    margin-left: 2px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #eef2fa;
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  & .wb-target[data-on] .wb-target-delta {
+    background: rgba(201, 243, 106, 0.65);
+    color: var(--ink);
+  }
+
+  & .wb-line--1 {
+    --ss-connector-delay: 120ms;
+  }
+
+  & .wb-line--2 {
+    --ss-connector-delay: 240ms;
+  }
+}

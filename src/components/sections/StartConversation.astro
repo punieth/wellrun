@@ -1,6 +1,5 @@
 ---
 import Container from '@components/ui/Container.astro';
-import ConversationStarter from '@components/react/ConversationStarter';
 import {
   contactConfig,
   getEmailLink,
@@ -9,42 +8,39 @@ import {
 } from '@/config/contact';
 
 const firstChatPoints = [
-  'A 20–30 minute plain conversation about how your business runs today.',
-  'No sales presentation and no pressure to buy software you do not need.',
-  'Honest feedback on what is worth fixing first—and whether Wellrun is the right fit.',
+  'A 20–30 minute conversation about how your business runs today and where growth gets stuck.',
+  'Pinpoint the one or two bottlenecks costing you the most sales, cash, or time.',
+  'Clear next steps on what is worth fixing first, and an honest answer on whether wellrun is the right fit.',
 ];
 
-const directWhatsAppHref = getWhatsAppLink();
-const directEmailHref = getEmailLink({ subject: 'Conversation about my business' });
-const directPhoneHref = getPhoneLink();
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const emailHref = getEmailLink({ subject: 'Conversation about my business' });
+const phoneHref = getPhoneLink();
 ---
 
-<section id="start-conversation" class="bg-brand py-18 text-cloud sm:py-24">
+<section id="contact" class="bg-brand py-18 text-cloud sm:py-24">
   <Container>
     <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-6">
-        <p class="text-xs font-bold uppercase tracking-[0.14em] text-lime">
-          Start a conversation
-        </p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.08] text-cloud sm:text-4xl lg:text-[2.75rem]">
+      <div class="lg:col-span-7">
+        <h2 class="font-display text-3xl font-extrabold leading-[1.08] text-cloud sm:text-4xl lg:text-[2.6rem]">
           Let&rsquo;s talk about your business.
         </h2>
-        <p class="mt-5 max-w-[48ch] text-base leading-[1.7] text-cloud/90">
-          You don&rsquo;t need a technical brief or a list of software features to get started.
-          Tell us what slows your team down or takes too much of your personal time, and
-          we&rsquo;ll look at it together.
+        <p class="mt-5 max-w-[54ch] text-base leading-[1.7] text-cloud/90">
+          wellrun combines senior software engineering with a practical understanding of how real
+          businesses run. No bloated software you don&rsquo;t need. We work directly with owners and
+          managers until the team can run the new system comfortably on their own.
         </p>
 
         <div class="mt-8 border-t border-cloud/20 pt-6">
-          <p class="text-xs font-bold uppercase tracking-[0.12em] text-lime">
-            What a first conversation looks like
-          </p>
+          <h3 class="font-display text-sm font-bold text-lime">
+            What happens in the first conversation
+          </h3>
           <ul class="mt-4 space-y-3">
             {
               firstChatPoints.map((point) => (
                 <li class="flex items-start gap-3 text-sm leading-relaxed text-cloud/90">
                   <span
-                    class="mt-2 h-2 w-2 shrink-0 bg-lime"
+                    class="mt-2 h-1.5 w-1.5 shrink-0 bg-lime"
                     aria-hidden="true"
                   ></span>
                   <span>{point}</span>
@@ -53,82 +49,70 @@ const directPhoneHref = getPhoneLink();
             }
           </ul>
         </div>
+      </div>
 
-        <div class="mt-8 border-t border-cloud/20 pt-6">
-          <p class="text-xs font-bold uppercase tracking-[0.12em] text-lime">
-            Direct contact
+      <div class="lg:col-span-5">
+        <div class="rounded-[4px] border border-cloud/15 bg-ink p-6 text-cloud sm:p-7">
+          <h3 class="font-display text-xl font-bold text-cloud">
+            Reach out directly
+          </h3>
+          <p class="mt-2.5 text-sm leading-[1.68] text-cloud/80">
+            Send a short message with what your business does and the biggest bottleneck slowing you
+            down right now.
           </p>
-          <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+
+          <div class="mt-6 flex flex-col gap-3">
             {
-              directWhatsAppHref && contactConfig.whatsappDisplay ? (
-                <div>
-                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
-                    WhatsApp
-                  </dt>
-                  <dd class="mt-1">
-                    <a
-                      href={directWhatsAppHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
-                    >
-                      {contactConfig.whatsappDisplay}
-                    </a>
-                  </dd>
-                </div>
+              whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-lime px-5 py-3 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 hover:bg-lime-hover active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  Message on WhatsApp
+                </a>
               ) : null
             }
 
             {
-              directEmailHref && contactConfig.email ? (
-                <div>
-                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
-                    Email
-                  </dt>
-                  <dd class="mt-1">
-                    <a
-                      href={directEmailHref}
-                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
-                    >
-                      {contactConfig.email}
-                    </a>
-                  </dd>
-                </div>
+              emailHref && contactConfig.email ? (
+                <a
+                  href={emailHref}
+                  class="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] border border-cloud/35 px-5 py-3 text-sm font-semibold text-cloud transition-[color,background-color,border-color,transform] duration-150 hover:border-cloud active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  Email {contactConfig.email}
+                </a>
               ) : null
             }
 
             {
-              directPhoneHref && contactConfig.whatsappDisplay ? (
-                <div>
-                  <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
-                    Phone
-                  </dt>
-                  <dd class="mt-1">
-                    <a
-                      href={directPhoneHref}
-                      class="inline-flex min-h-[36px] items-center text-sm font-semibold text-cloud underline decoration-cloud/40 underline-offset-4 transition-colors duration-150 hover:text-lime hover:decoration-lime focus-visible:outline-lime"
-                    >
-                      {contactConfig.whatsappDisplay}
-                    </a>
-                  </dd>
+              phoneHref && contactConfig.whatsappDisplay ? (
+                <a
+                  href={phoneHref}
+                  class="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] border border-cloud/35 px-5 py-3 text-sm font-semibold text-cloud transition-[color,background-color,border-color,transform] duration-150 hover:border-cloud active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  Call {contactConfig.whatsappDisplay}
+                </a>
+              ) : null
+            }
+          </div>
+
+          <dl class="mt-6 space-y-2 border-t border-cloud/15 pt-5 text-xs text-cloud/75">
+            {
+              contactConfig.whatsappDisplay ? (
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-cloud/60">WhatsApp</dt>
+                  <dd class="font-medium text-cloud">{contactConfig.whatsappDisplay}</dd>
                 </div>
               ) : null
             }
-
-            <div>
-              <dt class="text-xs uppercase tracking-[0.08em] text-cloud/70">
-                Location
-              </dt>
-              <dd class="mt-1 inline-flex min-h-[36px] items-center text-sm font-medium text-cloud/90">
-                {contactConfig.location}
-              </dd>
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-cloud/60">Location</dt>
+              <dd class="font-medium text-cloud">{contactConfig.location}</dd>
             </div>
           </dl>
         </div>
-      </div>
-
-      <div class="lg:col-span-6">
-        <ConversationStarter client:visible />
       </div>
     </div>
   </Container>

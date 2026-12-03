@@ -1,35 +1,25 @@
 ---
 import Container from '@components/ui/Container.astro';
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import MobileNav from '@components/react/MobileNav';
 import type { NavItem } from '@components/react/MobileNav';
 
 const navItems: NavItem[] = [
+  { label: 'Problems', href: '/#problems' },
   { label: 'What we do', href: '/#what-we-do' },
-  { label: 'Who we help', href: '/#who-we-help' },
-  { label: 'How it works', href: '/#how-it-works' },
-  { label: 'About', href: '/#about' },
+  { label: 'How we work', href: '/#how-we-work' },
+  { label: 'Contact', href: '/#contact' },
 ];
 ---
 
 <header class="sticky top-0 z-30 border-b border-cloud/15 bg-brand">
-  <Container class="flex h-20 items-center justify-between gap-6">
+  <Container class="flex h-16 items-center justify-between gap-6">
     <a
       href="/"
-      class="inline-flex items-center gap-2.5 text-cloud transition-opacity duration-150 hover:opacity-90 focus-visible:outline-lime"
-      aria-label="Wellrun home"
+      class="inline-flex items-center text-cloud transition-opacity duration-150 hover:opacity-90 focus-visible:outline-lime"
+      aria-label="wellrun home"
     >
-      <span
-        class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-ink"
-        aria-hidden="true"
-      >
-        <span class="flex flex-col items-center gap-0.5">
-          <span class="font-display text-xs font-extrabold leading-none text-cloud">W</span>
-          <span class="h-[2.5px] w-4 bg-lime"></span>
-        </span>
-      </span>
-      <span class="font-display text-xl font-extrabold tracking-[-0.03em] text-cloud">
-        Wellrun
-      </span>
+      <BrandLogo class="text-[1.45rem]" />
     </a>
 
     <nav aria-label="Primary navigation" class="hidden md:flex md:items-center md:gap-8">
@@ -48,8 +38,8 @@ const navItems: NavItem[] = [
         }
       </ul>
       <a
-        href="/#start-conversation"
-        class="inline-flex items-center justify-center rounded-[4px] bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-lime-hover focus-visible:outline-lime"
+        href="/#contact"
+        class="inline-flex items-center justify-center rounded-[4px] bg-lime px-4 py-2 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 hover:bg-lime-hover active:scale-[0.97] focus-visible:outline-lime"
       >
         Let&rsquo;s talk
       </a>
@@ -58,8 +48,8 @@ const navItems: NavItem[] = [
     <MobileNav
       client:media="(max-width: 767px)"
       items={navItems}
-      ctaLabel="Let's talk about your business"
-      ctaHref="/#start-conversation"
+      ctaLabel="Talk about your business"
+      ctaHref="/#contact"
     />
   </Container>
 </header>
