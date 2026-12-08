@@ -1,0 +1,19 @@
+---
+import Container from '@components/ui/Container.astro';
+import BeforeAfterStage from '@components/stageshow/BeforeAfterStage';
+---
+
+<section id="tuesday-story" class="border-b border-line bg-cloud py-16 sm:py-20">
+  <Container>
+    <div class="max-w-xl">
+      <h2 class="font-display text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl">
+        Same shop. Same Tuesday.
+      </h2>
+      <p class="mt-2.5 text-base leading-relaxed text-ink-muted">
+        Flip the switch to see the difference.
+      </p>
+    </div>
+
+    <BeforeAfterStage client:only="react" />
+  </Container>
+</section>

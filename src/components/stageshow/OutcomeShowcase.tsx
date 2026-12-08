@@ -253,20 +253,22 @@ const OUTCOMES = [
 
 export default function OutcomeShowcase() {
   return (
-    <div className="oc-grid">
-      {OUTCOMES.map((item) => (
-        <article key={item.area} className="oc-card">
-          <div className="oc-card-body">
-            <span className="oc-area">{item.area}</span>
+    <div className="oc-list">
+      {OUTCOMES.map((item, idx) => (
+        <article key={item.area} className="oc-row">
+          <div className="oc-row-copy">
+            <div className="oc-row-meta">
+              <span className="oc-index">{String(idx + 1).padStart(2, '0')}</span>
+              <span className="oc-area">{item.area}</span>
+            </div>
             <h3 className="oc-title">{item.title}</h3>
             <p className="oc-problem">{item.problem}</p>
-            <div className="oc-change">
-              <p className="oc-change-label">What changes</p>
-              <p className="oc-change-text">{item.change}</p>
-            </div>
+            <p className="oc-change-text">
+              <strong>What changes:</strong> {item.change}
+            </p>
           </div>
 
-          <div className="oc-card-visual">
+          <div className="oc-row-visual">
             <item.Visual />
           </div>
         </article>
