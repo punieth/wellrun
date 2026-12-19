@@ -83,7 +83,7 @@ export default function World2Evolution() {
             <div className="w2-evo-canvas">
               {/* Stage 1 base: original brick-and-teak corner shopfront (always anchored) */}
               <img
-                src="/explore/world-2/evo-stage-1.webp"
+                src="/images/evo-stage-1.webp"
                 alt="Single-storey Indian corner business with brick and teak storefront"
                 width="594"
                 height="385"
@@ -93,7 +93,7 @@ export default function World2Evolution() {
               />
               {/* Stage 2 layer: vertical architectural rise revealing the glass upstairs office */}
               <img
-                src="/explore/world-2/evo-stage-2.webp"
+                src="/images/evo-stage-2.webp"
                 alt="The same corner business expanded vertically with a bright glass upstairs office"
                 width="594"
                 height="385"
@@ -104,7 +104,7 @@ export default function World2Evolution() {
               />
               {/* Stage 3 layer: horizontal architectural extension revealing the skybridge and second showroom */}
               <img
-                src="/explore/world-2/evo-stage-3.webp"
+                src="/images/evo-stage-3.webp"
                 alt="The same business connected by a glass bridge to a neighbouring second showroom"
                 width="594"
                 height="385"

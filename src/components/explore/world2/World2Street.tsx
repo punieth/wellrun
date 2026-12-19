@@ -126,7 +126,7 @@ export default function World2Street() {
               style={{ ['--mobile-pan' as string]: `-${current.mobilePan}%` }}
             >
               <img
-                src="/explore/world-2/commercial-street.webp"
+                src="/images/commercial-street.webp"
                 alt="Architectural scale model of an Indian commercial street showing a jewellery showroom, clothing boutique, salon, and furniture studio"
                 width="1251"
                 height="669"

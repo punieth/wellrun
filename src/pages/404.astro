@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import { contactConfig, getEmailLink, getWhatsAppLink } from '@/config/contact';
+
+const whatsappHref = getWhatsAppLink('Hi, I was looking for a page on Wellrun and wanted to get in touch.');
+const emailHref = getEmailLink({ subject: 'Getting in touch with Wellrun' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#174BE8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Page not found | wellrun</title>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-[#F2F2EA] text-[#17212D] antialiased">
+    <header class="border-b border-white/15 bg-[#174BE8]">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <a href="/" aria-label="wellrun home" class="inline-flex items-center">
+          <BrandLogo class="text-[1.45rem] text-white" />
+        </a>
+        <a
+          href="/"
+          class="inline-flex min-h-9 items-center justify-center rounded-[6px] bg-[#C9F36A] px-4 py-1.5 text-sm font-semibold text-[#17212D] transition-colors hover:bg-[#B8E74F]"
+        >
+          Back to home
+        </a>
+      </div>
+    </header>
+
+    <main class="flex flex-1 items-center">
+      <div class="mx-auto w-full max-w-[680px] px-5 py-16 sm:px-8">
+        <p class="text-sm font-semibold text-[#174BE8]">404</p>
+        <h1 class="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#17212D]">
+          This page doesn’t exist.
+        </h1>
+        <p class="mt-4 max-w-[48ch] text-base leading-[1.65] text-[#4A5568]">
+          The link may have moved or been mistyped. Head back to the homepage, or reach out directly on WhatsApp or email.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/"
+            class="inline-flex min-h-11 items-center justify-center rounded-[6px] bg-[#174BE8] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1038B5]"
+          >
+            Go to wellrun homepage
+          </a>
+          {
+            whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center rounded-[6px] bg-[#C9F36A] px-5 text-sm font-semibold text-[#17212D] transition-colors hover:bg-[#B8E74F]"
+              >
+                Message on WhatsApp
+              </a>
+            ) : null
+          }
+          {
+            emailHref && contactConfig.email ? (
+              <a
+                href={emailHref}
+                class="inline-flex min-h-11 items-center justify-center rounded-[6px] border border-[#17212D]/20 px-5 text-sm font-semibold text-[#17212D] transition-colors hover:border-[#17212D]"
+              >
+                Email {contactConfig.email}
+              </a>
+            ) : null
+          }
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
