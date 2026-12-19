@@ -1,0 +1,673 @@
+---
+import { getWhatsAppLink } from '@/config/contact';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const ctaHref = whatsappHref ?? '/#contact';
+const ctaExternal = Boolean(whatsappHref);
+---
+
+<section class="bridge-hero" aria-label="Introduction">
+  <!-- Background split plane: electric blue sky above, warm architectural paper below -->
+  <div class="bridge-bg" aria-hidden="true">
+    <div class="bridge-bg-sky"></div>
+    <div class="bridge-bg-ground"></div>
+  </div>
+
+  <div class="bridge-inner">
+    <div class="bridge-copy">
+      <h1 class="bridge-headline">
+        <span class="bridge-line">Spend less time</span>
+        <span class="bridge-line">running your business.</span>
+        <span class="bridge-line">
+          Spend more time <span class="bridge-accent">growing it.</span>
+        </span>
+      </h1>
+
+      <p class="bridge-subcopy">
+        Your technology partner for simpler operations, more productive teams and better
+        business&nbsp;decisions.
+      </p>
+
+      <div class="bridge-cta-wrap">
+        <a
+          href={ctaHref}
+          target={ctaExternal ? '_blank' : undefined}
+          rel={ctaExternal ? 'noopener noreferrer' : undefined}
+          class="bridge-cta"
+        >
+          Talk about your business
+        </a>
+      </div>
+    </div>
+
+    <div class="bridge-stage" aria-label="Architectural miniature of a connected Indian business">
+      <div class="bridge-figure">
+        <!-- Real optical contact shadow extracted from studio render, clipped strictly to the warm-paper ground plane -->
+        <img
+          src="/explore/bridge/building-shadow.webp"
+          width="1319"
+          height="733"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          class="bridge-shadow"
+        />
+
+        <!-- Clean zero-halo architectural miniature cutout -->
+        <img
+          src="/explore/bridge/building-cutout.webp"
+          width="1319"
+          height="733"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          alt="Isometric architectural miniature of an Indian business showing its front reception counter, staff workstations, stock racks, dispatch bay with mini-truck and auto-rickshaw, and upstairs owner's room."
+          class="bridge-building"
+        />
+
+        <!-- Optional desktop room annotations (?annotations=true only) -->
+        <svg
+          class="bridge-annotations bridge-annotations-desktop"
+          viewBox="0 0 1319 900"
+          fill="none"
+          aria-hidden="true"
+        >
+          <!-- 01 Front counter -> reception desk (x=345, y=418) -->
+          <g class="ann-group">
+            <polyline points="345,418 260,710 142,710" class="ann-line-paper" />
+            <circle cx="345" cy="418" r="6" class="ann-dot" />
+            <text x="58" y="706" class="ann-num-paper">01</text>
+            <text x="58" y="732" class="ann-label-paper">Front counter</text>
+          </g>
+
+          <!-- 02 Floor desks -> central staff workstations (x=642, y=512) -->
+          <g class="ann-group">
+            <polyline points="642,512 530,806 422,806" class="ann-line-paper" />
+            <circle cx="642" cy="512" r="6" class="ann-dot" />
+            <text x="322" y="802" class="ann-num-paper">02</text>
+            <text x="322" y="828" class="ann-label-paper">Floor desks</text>
+          </g>
+
+          <!-- 03 Stock & dispatch -> warehouse racks & loading bay (x=992, y=428) -->
+          <g class="ann-group">
+            <polyline points="992,428 1068,772 1130,772" class="ann-line-paper" />
+            <circle cx="992" cy="428" r="6" class="ann-dot" />
+            <text x="1144" y="768" class="ann-num-paper">03</text>
+            <text x="1144" y="794" class="ann-label-paper">Stock &amp; dispatch</text>
+          </g>
+
+          <!-- 04 Owner's room -> upstairs glass office (x=688, y=156) -->
+          <g class="ann-group">
+            <polyline points="688,156 802,68 952,68" class="ann-line-sky" />
+            <circle cx="688" cy="156" r="6" class="ann-dot" />
+            <text x="968" y="64" class="ann-num-sky">04</text>
+            <text x="968" y="90" class="ann-label-sky">Owner&rsquo;s room</text>
+          </g>
+        </svg>
+
+        <!-- Optional mobile room annotations (?annotations=true only): continuous 01 -> 02 -> 03 -> 04 -->
+        <svg
+          class="bridge-annotations bridge-annotations-mobile"
+          viewBox="0 0 1319 950"
+          fill="none"
+          aria-hidden="true"
+        >
+          <!-- 01 Front counter -->
+          <g class="ann-group">
+            <polyline points="345,418 240,800 185,800" class="ann-line-paper-mob" />
+            <circle cx="345" cy="418" r="9" class="ann-dot" />
+            <text x="48" y="792" class="ann-num-mob">01</text>
+            <text x="48" y="836" class="ann-label-mob">Front counter</text>
+          </g>
+
+          <!-- 02 Floor desks -->
+          <g class="ann-group">
+            <polyline points="642,512 560,860 560,886" class="ann-line-paper-mob" />
+            <circle cx="642" cy="512" r="9" class="ann-dot" />
+            <text x="470" y="924" class="ann-num-mob">02</text>
+            <text x="530" y="924" class="ann-label-mob">Floor desks</text>
+          </g>
+
+          <!-- 03 Stock & dispatch -->
+          <g class="ann-group">
+            <polyline points="992,428 1060,800 1104,800" class="ann-line-paper-mob" />
+            <circle cx="992" cy="428" r="9" class="ann-dot" />
+            <text x="955" y="792" class="ann-num-mob">03</text>
+            <text x="955" y="836" class="ann-label-mob">Stock &amp; dispatch</text>
+          </g>
+
+          <!-- 04 Owner's room -->
+          <g class="ann-group">
+            <polyline points="688,156 815,58 948,58" class="ann-line-sky-mob" />
+            <circle cx="688" cy="156" r="9" class="ann-dot" />
+            <text x="964" y="54" class="ann-num-sky-mob">04</text>
+            <text x="964" y="96" class="ann-label-sky-mob">Owner&rsquo;s room</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bridge-hero {
+    position: relative;
+    overflow-x: clip;
+    background-color: #F2F2EA;
+    /* Horizon height measured from top of .bridge-hero (just below sticky header) */
+    --horizon-y: 488px;
+    /* Where the shadow clip-path starts inside the building box (aligned to horizon) */
+    --shadow-clip-top: 56%;
+  }
+
+  .bridge-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bridge-bg-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--horizon-y);
+    background-color: #174BE8;
+  }
+
+  .bridge-bg-ground {
+    position: absolute;
+    top: var(--horizon-y);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #F2F2EA;
+  }
+
+  .bridge-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 56px 48px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .bridge-copy {
+    position: relative;
+    z-index: 3;
+    max-width: 680px;
+    padding-top: 8px;
+    animation: bridgeFadeUp 480ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .bridge-headline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.45rem, 3.25vw, 3.35rem);
+    line-height: 1.11;
+    letter-spacing: -0.018em;
+    word-spacing: 0.015em;
+    color: #F5F7FC;
+  }
+
+  .bridge-line {
+    display: block;
+  }
+
+  .bridge-accent {
+    color: #C9F36A;
+    white-space: nowrap;
+  }
+
+  .bridge-subcopy {
+    margin-top: 20px;
+    max-width: 38ch;
+    font-family: var(--font-sans);
+    font-size: clamp(0.98rem, 1.08vw, 1.07rem);
+    line-height: 1.62;
+    color: rgba(245, 247, 252, 0.91);
+    text-wrap: pretty;
+  }
+
+  .bridge-cta-wrap {
+    margin-top: 28px;
+  }
+
+  .bridge-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 26px;
+    border-radius: 7px;
+    background-color: #C9F36A;
+    color: #17212D;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .bridge-cta:hover {
+    background-color: #B8E74F;
+  }
+
+  .bridge-cta:active {
+    transform: scale(0.98);
+  }
+
+  .bridge-cta:focus-visible {
+    outline: 2px solid #C9F36A;
+    outline-offset: 3px;
+  }
+
+  /* Architectural miniature stage */
+  .bridge-stage {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .bridge-figure {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1319 / 733;
+  }
+
+  .bridge-shadow,
+  .bridge-building {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .bridge-shadow {
+    mix-blend-mode: multiply;
+    opacity: 0.96;
+    clip-path: inset(var(--shadow-clip-top) 0 0 0);
+  }
+
+  .bridge-building {
+    z-index: 1;
+  }
+
+  /* Annotations: hidden by default, shown only when html[data-annotations="true"] */
+  .bridge-annotations {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 4;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  :global(html[data-annotations='true']) .bridge-annotations-desktop {
+    display: block;
+  }
+
+  :global(html[data-annotations='true']) .bridge-annotations-mobile {
+    display: none;
+  }
+
+  .ann-line-paper {
+    stroke: rgba(23, 33, 45, 0.38);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ann-line-sky {
+    stroke: rgba(245, 247, 252, 0.52);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ann-dot {
+    fill: #C9F36A;
+    stroke: #17212D;
+    stroke-width: 2;
+  }
+
+  .ann-num-paper {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    font-weight: 600;
+    fill: #174BE8;
+  }
+
+  .ann-label-paper {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    fill: #17212D;
+  }
+
+  .ann-num-sky {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    font-weight: 600;
+    fill: #C9F36A;
+  }
+
+  .ann-label-sky {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    fill: #F5F7FC;
+  }
+
+  /* Desktop layout (>= 1024px): raised, cohesive overlapping composition matching Direction A */
+  @media (min-width: 1024px) {
+    .bridge-hero {
+      --horizon-y: clamp(448px, 54vh, 520px);
+      --shadow-clip-top: 58%;
+    }
+
+    .bridge-inner {
+      padding: clamp(50px, 6.2vh, 74px) 48px clamp(68px, 7.5vh, 104px);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    :global(html[data-annotations='true']) .bridge-inner {
+      padding-bottom: clamp(114px, 11.5vh, 148px);
+    }
+
+    .bridge-copy {
+      grid-area: 1 / 1;
+      align-self: start;
+      max-width: 680px;
+      padding-top: clamp(4px, 1.2vh, 16px);
+    }
+
+    .bridge-stage {
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: start;
+      width: clamp(660px, 63vw, 950px);
+      /* Raise miniature so ~59% sits boldly inside the electric blue sky, closing upper-right void
+         while ~41% + optical contact shadow ground naturally on the warm-paper plane */
+      margin-top: calc(var(--horizon-y) - clamp(50px, 6.2vh, 74px) - (clamp(660px, 63vw, 950px) * 0.5557 * 0.59));
+      margin-right: clamp(-32px, -1.8vw, 0px);
+    }
+  }
+
+  /* Intermediate desktop / landscape tablet (1024px - 1279px): tighter vertical cohesion */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .bridge-hero {
+      --horizon-y: 432px;
+      --shadow-clip-top: 59%;
+    }
+
+    .bridge-inner {
+      padding: 44px 36px 76px;
+    }
+
+    .bridge-copy {
+      max-width: 555px;
+      padding-top: 2px;
+    }
+
+    .bridge-headline {
+      font-size: clamp(2.15rem, 3.2vw, 2.6rem);
+    }
+
+    .bridge-subcopy {
+      max-width: 34ch;
+    }
+
+    .bridge-stage {
+      width: clamp(595px, 60vw, 725px);
+      margin-top: calc(var(--horizon-y) - 44px - (clamp(595px, 60vw, 725px) * 0.5557 * 0.59));
+      margin-right: -18px;
+    }
+  }
+
+  /* Large desktop (>= 1600px): generous sculptural scale without feeling oversized */
+  @media (min-width: 1600px) {
+    .bridge-hero {
+      --horizon-y: 525px;
+      --shadow-clip-top: 59%;
+    }
+
+    .bridge-inner {
+      max-width: 1480px;
+      padding: 72px 56px 96px;
+    }
+
+    .bridge-copy {
+      max-width: 750px;
+    }
+
+    .bridge-headline {
+      font-size: 3.55rem;
+    }
+
+    .bridge-stage {
+      width: 1010px;
+      margin-top: calc(var(--horizon-y) - 72px - (1010px * 0.5557 * 0.59));
+      margin-right: -32px;
+    }
+  }
+
+  /* Tablet portrait (768px - 1023px) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .bridge-hero {
+      --horizon-y: 525px;
+      --shadow-clip-top: 50%;
+    }
+
+    .bridge-inner {
+      padding: 44px 36px 68px;
+    }
+
+    .bridge-copy {
+      max-width: 660px;
+      padding-top: 0;
+    }
+
+    .bridge-headline {
+      font-size: 2.85rem;
+    }
+
+    .bridge-subcopy {
+      max-width: 42ch;
+    }
+
+    .bridge-stage {
+      width: min(100%, 730px);
+      margin: 34px auto 0;
+    }
+  }
+
+  /* Mobile (< 768px): natural height, zero artificial viewport stretching */
+  @media (max-width: 767px) {
+    .bridge-hero {
+      --horizon-y: 505px;
+      --shadow-clip-top: 49%;
+    }
+
+    .bridge-inner {
+      padding: 28px 20px 44px;
+    }
+
+    :global(html[data-annotations='true']) .bridge-inner {
+      padding-bottom: 92px;
+    }
+
+    .bridge-copy {
+      max-width: 100%;
+      padding-top: 0;
+    }
+
+    .bridge-headline {
+      font-size: clamp(1.9rem, 8.4vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.018em;
+      word-spacing: 0.01em;
+    }
+
+    .bridge-subcopy {
+      margin-top: 15px;
+      font-size: clamp(0.95rem, 3.9vw, 1.04rem);
+      line-height: 1.56;
+      max-width: 34ch;
+    }
+
+    .bridge-cta-wrap {
+      margin-top: 22px;
+    }
+
+    .bridge-cta {
+      width: 100%;
+      min-height: 50px;
+      font-size: 15.5px;
+    }
+
+    .bridge-stage {
+      width: calc(100% + 28px);
+      margin-left: -14px;
+      margin-right: -14px;
+      margin-top: 30px;
+    }
+
+    :global(html[data-annotations='true']) .bridge-annotations-desktop {
+      display: none;
+    }
+
+    :global(html[data-annotations='true']) .bridge-annotations-mobile {
+      display: block;
+    }
+
+    .ann-line-paper-mob {
+      stroke: rgba(23, 33, 45, 0.42);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ann-line-sky-mob {
+      stroke: rgba(245, 247, 252, 0.62);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ann-num-mob {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      fill: #174BE8;
+    }
+
+    .ann-label-mob {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      fill: #17212D;
+    }
+
+    .ann-num-sky-mob {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      fill: #C9F36A;
+    }
+
+    .ann-label-sky-mob {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      fill: #F5F7FC;
+    }
+  }
+
+  /* Extra-small mobile (320px) */
+  @media (max-width: 359px) {
+    .bridge-inner {
+      padding: 24px 16px 40px;
+    }
+
+    .bridge-headline {
+      font-size: 1.68rem;
+    }
+
+    .bridge-subcopy {
+      font-size: 0.9rem;
+    }
+
+    .bridge-cta {
+      min-height: 46px;
+      font-size: 14.5px;
+    }
+  }
+
+  @keyframes bridgeFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bridge-copy {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Synchronize the blue-to-warm-paper horizon line and shadow clip-path precisely
+  // to the actual rendered position of the architectural miniature across every viewport width.
+  function syncHorizon() {
+    const hero = document.querySelector<HTMLElement>('.bridge-hero');
+    const figure = document.querySelector<HTMLElement>('.bridge-figure');
+    if (!hero || !figure) return;
+
+    const heroRect = hero.getBoundingClientRect();
+    const figRect = figure.getBoundingClientRect();
+    const isDesktop = window.innerWidth >= 1024;
+
+    if (!isDesktop) {
+      // On mobile & tablet, place horizon cleanly across the mid-body of the miniature (~49% down)
+      const ratio = 0.49;
+      const horizonPx = Math.round(figRect.top - heroRect.top + figRect.height * ratio);
+      hero.style.setProperty('--horizon-y', `${horizonPx}px`);
+      hero.style.setProperty('--shadow-clip-top', `${(ratio * 100).toFixed(2)}%`);
+    } else {
+      // On desktop, read computed --horizon-y and compute exact shadow clip percentage inside figure
+      hero.style.removeProperty('--horizon-y');
+      const sky = hero.querySelector<HTMLElement>('.bridge-bg-sky');
+      if (!sky) return;
+      const skyH = sky.getBoundingClientRect().height;
+      const figTopRel = figRect.top - heroRect.top;
+      const clipRatio = Math.max(0, Math.min(1, (skyH - figTopRel) / figRect.height));
+      hero.style.setProperty('--shadow-clip-top', `${(clipRatio * 100).toFixed(2)}%`);
+    }
+  }
+
+  syncHorizon();
+  window.addEventListener('resize', syncHorizon, { passive: true });
+  window.addEventListener('load', syncHorizon, { once: true });
+</script>

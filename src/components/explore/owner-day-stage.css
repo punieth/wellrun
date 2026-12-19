@@ -1,0 +1,339 @@
+/* Direction B: The Owner's Day: chronological attention canvas */
+.od-root {
+  border-radius: 4px;
+  border: 1px solid #d8e0f0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.od-root[data-mode='running'] {
+  border-color: #dfd4c6;
+}
+
+.od-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d8e0f0;
+  background: #f5f7fc;
+}
+
+.od-root[data-mode='running'] .od-top {
+  background: #f4efe8;
+  border-bottom-color: #dfd4c6;
+}
+
+.od-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 4px;
+  border: 1px solid #d8e0f0;
+  background: #ffffff;
+}
+
+.od-switch-btn {
+  cursor: pointer;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  padding: 8px 14px;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.od-switch-btn:hover {
+  color: #17212d;
+}
+
+.od-switch-btn[data-active] {
+  background: #17212d;
+  color: #f5f7fc;
+}
+
+.od-switch-btn--grow[data-active] {
+  background: #174be8;
+  color: #f5f7fc;
+}
+
+.od-day-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #174be8;
+}
+
+.od-root[data-mode='running'] .od-day-tag {
+  color: #9a3412;
+}
+
+.od-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid #d8e0f0;
+  background: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .od-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.od-time-btn {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-right: 1px solid #eef2fa;
+  background: transparent;
+  text-align: left;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.od-time-btn:last-child {
+  border-right: 0;
+}
+
+.od-time-btn:hover {
+  background: #f5f7fc;
+}
+
+.od-time-btn[data-active] {
+  background: #f5f7fc;
+  border-bottom-color: #174be8;
+}
+
+.od-root[data-mode='running'] .od-time-btn[data-active] {
+  background: #fbf8f4;
+  border-bottom-color: #17212d;
+}
+
+.od-time-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #174be8;
+  font-variant-numeric: tabular-nums;
+}
+
+.od-root[data-mode='running'] .od-time-clock {
+  color: #9a3412;
+}
+
+.od-time-label {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17212d;
+}
+
+.od-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+@media (min-width: 820px) {
+  .od-canvas {
+    grid-template-columns: minmax(0, 1.25fr) 288px;
+  }
+}
+
+.od-ledger {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.od-ledger-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.od-clock-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4a5568;
+  font-variant-numeric: tabular-nums;
+}
+
+.od-floor-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #17212d;
+}
+
+.od-floor-detail {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4a5568;
+}
+
+.od-owner-block {
+  border-left: 3px solid #174be8;
+  padding: 2px 0 2px 14px;
+}
+
+.od-root[data-mode='running'] .od-owner-block {
+  border-left-color: #9a3412;
+}
+
+.od-owner-label {
+  display: block;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #17212d;
+}
+
+.od-owner-text {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #17212d;
+}
+
+.od-meters {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #d8e0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.od-meter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.od-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.od-meter-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #17212d;
+}
+
+.od-meter-state {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.od-meter-state--grow {
+  color: #174be8;
+}
+
+.od-root[data-mode='running'] .od-meter-state--grow {
+  color: #9a3412;
+}
+
+.od-meter-bar {
+  --ss-accent: #17212d;
+}
+
+.od-meter-bar--grow {
+  --ss-accent: #174be8;
+}
+
+.od-phone-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #d8e0f0;
+  background: #eef2fa;
+  padding: 16px 12px 14px;
+}
+
+.od-root[data-mode='running'] .od-phone-col {
+  background: #f2ece3;
+  border-top-color: #dfd4c6;
+}
+
+@media (min-width: 820px) {
+  .od-phone-col {
+    border-top: 0;
+    border-left: 1px solid #d8e0f0;
+  }
+
+  .od-root[data-mode='running'] .od-phone-col {
+    border-left-color: #dfd4c6;
+  }
+}
+
+.od-stage .ss-stage {
+  background: transparent;
+  overflow: visible;
+  --ss-accent: #174be8;
+  --ss-text-strong: #17212d;
+  --ss-text: #4a5568;
+  --ss-line: #d8e0f0;
+  --ss-font: "DM Sans Variable", sans-serif;
+}
+
+.od-phone-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.od-phone {
+  box-shadow: var(--ss-shadow-satellite), 0 24px 40px -18px rgba(23, 33, 45, 0.32);
+}
+
+.od-phone-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.od-phone-note {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+@media (max-width: 639px) {
+  .od-switch {
+    width: 100%;
+  }
+
+  .od-switch-btn {
+    flex: 1;
+    padding: 9px 10px;
+  }
+
+  .od-ledger {
+    padding: 18px 16px 20px;
+  }
+}

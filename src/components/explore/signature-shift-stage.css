@@ -1,0 +1,407 @@
+/* Direction C: The Attention Shift: synchronized spatial + Stageshow architecture */
+.ssx-root {
+  margin-top: 2.25rem;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 247, 252, 0.14);
+  background: #101822;
+  overflow: hidden;
+}
+
+.ssx-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(245, 247, 252, 0.12);
+  background: #17212d;
+}
+
+.ssx-stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ssx-stop {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 247, 252, 0.14);
+  background: transparent;
+  color: rgba(245, 247, 252, 0.78);
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ssx-stop:hover {
+  border-color: rgba(245, 247, 252, 0.35);
+  color: #f5f7fc;
+}
+
+.ssx-stop[data-active] {
+  background: #c9f36a;
+  border-color: #c9f36a;
+  color: #17212d;
+}
+
+.ssx-stop-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssx-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ssx-slider-end {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(245, 247, 252, 0.65);
+}
+
+.ssx-slider-end--grow {
+  color: #c9f36a;
+}
+
+.ssx-range {
+  width: 120px;
+  accent-color: #c9f36a;
+  cursor: pointer;
+}
+
+.ssx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .ssx-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- Plane 1: Spatial Isometric Map ---- */
+.ssx-map-pane {
+  background: #f2f2ea;
+  border-bottom: 1px solid rgba(245, 247, 252, 0.12);
+}
+
+@media (min-width: 1024px) {
+  .ssx-map-pane {
+    border-bottom: 0;
+    border-right: 1px solid rgba(245, 247, 252, 0.14);
+  }
+}
+
+.ssx-map-viewport {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ssx-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ssx-root[data-step='0'] .ssx-map-img {
+  filter: saturate(0.82);
+}
+
+.ssx-flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 44px);
+  pointer-events: none;
+}
+
+.ssx-flow-group {
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ssx-flow-group[data-visible] {
+  opacity: 1;
+}
+
+.ssx-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.ssx-line--warn {
+  stroke: #d97706;
+  stroke-dasharray: 10 8;
+}
+
+.ssx-line--team {
+  stroke: #174be8;
+  stroke-width: 5;
+}
+
+.ssx-line--team-soft {
+  stroke: rgba(23, 75, 232, 0.45);
+  stroke-width: 3.5;
+  stroke-dasharray: 6 6;
+}
+
+.ssx-line--summary {
+  stroke: rgba(23, 75, 232, 0.55);
+  stroke-width: 3;
+  stroke-dasharray: 5 7;
+}
+
+.ssx-line--grow {
+  stroke: #174be8;
+  stroke-width: 5;
+}
+
+.ssx-owner-ring {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ssx-owner-ring--warn {
+  stroke: #d97706;
+  fill: rgba(217, 119, 6, 0.14);
+}
+
+.ssx-owner-ring--grow {
+  stroke: #17212d;
+  fill: rgba(201, 243, 106, 0.42);
+}
+
+.ssx-node {
+  fill: #ffffff;
+  stroke: #17212d;
+  stroke-width: 3;
+}
+
+.ssx-node--warn {
+  fill: #f59e0b;
+  stroke: #17212d;
+}
+
+.ssx-node--brand {
+  fill: #174be8;
+  stroke: #ffffff;
+}
+
+.ssx-node--lime {
+  fill: #c9f36a;
+  stroke: #17212d;
+}
+
+.ssx-grow-dot {
+  fill: #c9f36a;
+  stroke: #17212d;
+  stroke-width: 2.5;
+}
+
+.ssx-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(23, 33, 45, 0.12);
+  background: #ffffff;
+}
+
+.ssx-map-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #174be8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssx-map-pill[data-step='0'] {
+  color: #b45309;
+}
+
+.ssx-map-cap {
+  font-size: 13px;
+  color: #4a5568;
+}
+
+/* ---- Plane 2 & 3: Narrative + Stageshow Signal + Partnership ---- */
+.ssx-side-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 22px 24px;
+  background: #101822;
+  color: #f5f7fc;
+}
+
+.ssx-headline {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #f5f7fc;
+}
+
+.ssx-summary {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(245, 247, 252, 0.78);
+}
+
+.ssx-stage-wrap {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 247, 252, 0.12);
+  background: #17212d;
+}
+
+.ssx-stage .ss-stage {
+  background: transparent;
+  overflow: hidden;
+  --ss-accent: #174be8;
+  --ss-text-strong: #17212d;
+  --ss-text: #4a5568;
+  --ss-line: #d8e0f0;
+  --ss-canvas: #f5f7fc;
+  --ss-surface: #ffffff;
+  --ss-font: "DM Sans Variable", sans-serif;
+}
+
+.ssx-win {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  width: auto !important;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ssx-win-body {
+  padding: 14px 16px 18px;
+}
+
+.ssx-win-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ssx-win-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17212d;
+}
+
+.ssx-win-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ssx-win-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: #f5f7fc;
+  border: 1px solid #e6ecf8;
+}
+
+.ssx-win-row[data-done] {
+  background: #ffffff;
+  border-color: #d8e0f0;
+}
+
+.ssx-win-row-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #17212d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ssx-win-row-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+.ssx-partner {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 247, 252, 0.14);
+}
+
+.ssx-partner-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #c9f36a;
+}
+
+.ssx-partner-body {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(245, 247, 252, 0.8);
+}
+
+@media (max-width: 639px) {
+  .ssx-controls {
+    padding: 12px 14px;
+  }
+
+  .ssx-stop {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+
+  .ssx-slider-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ssx-range {
+    flex: 1;
+  }
+
+  .ssx-side-pane {
+    padding: 18px 16px 20px;
+  }
+}

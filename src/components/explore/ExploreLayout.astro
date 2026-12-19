@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  active: 'index' | 'evolution' | 'owner-first' | 'signature';
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  active,
+  bodyClass = 'bg-cloud text-ink',
+} = Astro.props;
+
+const routes = [
+  { id: 'index', label: 'Overview', href: '/explore' },
+  { id: 'evolution', label: 'A · Evolution', href: '/explore/evolution' },
+  { id: 'owner-first', label: 'B · Owner-first', href: '/explore/owner-first' },
+  { id: 'signature', label: 'C · Signature', href: '/explore/signature' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class:list={['flex min-h-dvh flex-col pb-20 sm:pb-16', bodyClass]}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-lime focus:px-4 focus:py-2 focus:text-sm font-semibold text-ink"
+    >
+      Skip to main content
+    </a>
+
+    <slot />
+
+    <!-- Compact bottom review dock so each direction's real header sits cleanly at top: 0 -->
+    <nav
+      aria-label="Creative exploration switcher"
+      class="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-fit items-center gap-1 overflow-x-auto rounded-[4px] border border-cloud/20 bg-ink px-2 py-1.5 text-cloud shadow-lg sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
+    >
+      <a
+        href="/"
+        class="shrink-0 rounded-[3px] px-2.5 py-1.5 text-[13px] font-medium text-cloud/70 transition-colors duration-150 hover:text-cloud focus-visible:outline-lime"
+      >
+        Baseline /
+      </a>
+      <span class="h-4 w-px shrink-0 bg-cloud/15" aria-hidden="true"></span>
+      {
+        routes.map((route) => {
+          const isCurrent = route.id === active;
+          return (
+            <a
+              href={route.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'shrink-0 rounded-[3px] px-2.5 py-1.5 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-lime',
+                isCurrent
+                  ? 'bg-lime text-ink'
+                  : 'text-cloud/85 hover:bg-cloud/10 hover:text-cloud',
+              ]}
+            >
+              {route.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </body>
+</html>

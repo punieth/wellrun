@@ -1,0 +1,83 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Follow one order',
+    detail: 'We sit at the counter, office desk, and godown to see how an order actually moves from enquiry to dispatch and payment.',
+  },
+  {
+    num: '02',
+    title: 'Remove the double entry',
+    detail: 'We connect tools your team already uses like WhatsApp, Tally, and spreadsheets, or use AI to read messy WhatsApp messages and turn them into clean bills and stock updates.',
+  },
+  {
+    num: '03',
+    title: 'Try it with your team',
+    detail: 'We test the simpler routine on real daily orders and work hands-on with your staff until they run it comfortably on their own.',
+  },
+  {
+    num: '04',
+    title: 'Stay involved',
+    detail: 'We stay on as your ongoing technology partner, tuning existing tools, building lightweight custom software when standard tools fall short, and improving the next routine as you grow.',
+  },
+];
+---
+
+<section id="how-we-work" class="scroll-mt-16 bg-[#F2F2EA] py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="max-w-[740px]">
+      <h2
+        class="text-[1.85rem] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#17212D] sm:text-[2.35rem] lg:text-[2.65rem]"
+        style="font-family: var(--font-display);"
+      >
+        Understand the business first. Apply technology second.
+      </h2>
+      <p class="mt-4 text-[16px] leading-[1.68] text-[#4A5568]">
+        We sit with the people who do the work. Often, the best place to start is a step they can
+        stop doing.
+      </p>
+    </div>
+
+    <!-- Full, unclipped wellrun-2.jpeg streetscape on both mobile and desktop + plain partnership steps -->
+    <div class="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-7">
+        <figure class="overflow-hidden rounded-[12px] border border-[#17212D]/12 bg-[#EAE6DC] shadow-sm">
+          <img
+            src="/wellrun-2.jpeg"
+            width="1200"
+            height="896"
+            alt="Architectural miniature streetscape of growing Indian businesses operating smoothly side by side"
+            loading="eager"
+            decoding="sync"
+            class="block h-auto w-full"
+          />
+        </figure>
+      </div>
+
+      <div class="lg:col-span-5">
+        <ol class="border-t border-[#17212D]/15">
+          {
+            steps.map((item) => (
+              <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-3.5 border-b border-[#17212D]/15 py-5">
+                <span class="pt-0.5 font-mono text-[12px] font-bold text-[#174BE8]">
+                  {item.num}
+                </span>
+                <div>
+                  <h3
+                    class="text-[1.05rem] font-bold text-[#17212D]"
+                    style="font-family: var(--font-display);"
+                  >
+                    {item.title}
+                  </h3>
+                  <p class="mt-1.5 text-[14.5px] leading-[1.64] text-[#4A5568]">
+                    {item.detail}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

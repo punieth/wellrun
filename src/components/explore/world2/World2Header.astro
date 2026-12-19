@@ -1,0 +1,94 @@
+---
+import BrandLogo from '@components/ui/BrandLogo.astro';
+
+const navLinks = [
+  { href: '#inside', label: 'Inside the business' },
+  { href: '#capabilities', label: 'What we do' },
+  { href: '#partnership', label: 'Partnership' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-white/15 bg-[#174BE8]/95 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <a href="#top" aria-label="wellrun home" class="inline-flex items-center">
+      <BrandLogo class="text-[1.45rem] text-white" />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-[#F5F7FC]/85 transition-colors hover:text-[#C9F36A]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#contact"
+        class="inline-flex min-h-9 items-center justify-center rounded-[6px] bg-[#C9F36A] px-4 py-1.5 text-sm font-semibold text-[#17212D] transition-colors hover:bg-[#B8E74F]"
+      >
+        Let's talk
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      id="w2-menu-btn"
+      aria-expanded="false"
+      aria-controls="w2-mobile-nav"
+      aria-label="Open menu"
+      class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-[6px] border border-white/25 px-3 text-sm font-medium text-white md:hidden"
+    >
+      Menu
+    </button>
+  </div>
+
+  <nav
+    id="w2-mobile-nav"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-white/15 bg-[#174BE8] px-5 py-4 md:hidden"
+  >
+    <div class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-w2-link
+            class="rounded-[6px] px-2 py-2.5 text-[15px] font-medium text-white/95 hover:bg-white/10"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#contact"
+        data-w2-link
+        class="mt-2 inline-flex min-h-11 items-center justify-center rounded-[6px] bg-[#C9F36A] px-4 text-[15px] font-semibold text-[#17212D]"
+      >
+        Let's talk
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('w2-menu-btn');
+  const nav = document.getElementById('w2-mobile-nav');
+  if (btn && nav) {
+    const close = () => {
+      nav.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Menu';
+    };
+    btn.addEventListener('click', () => {
+      const opening = nav.classList.contains('hidden');
+      nav.classList.toggle('hidden', !opening);
+      btn.setAttribute('aria-expanded', String(opening));
+      btn.textContent = opening ? 'Close' : 'Menu';
+    });
+    nav.querySelectorAll('[data-w2-link]').forEach((el) => el.addEventListener('click', close));
+  }
+</script>

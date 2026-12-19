@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellrun Phase 1 — Visual Refinement Review Board</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans Variable';
+      src: url('../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DM Sans Variable';
+      src: url('../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #141923;
+      color: #F5F7FC;
+      font-family: 'DM Sans Variable', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 25, 35, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 24px;
+    }
+    .bar {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-family: 'Plus Jakarta Sans Variable', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: #C9F36A; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+    nav a { color: rgba(245,247,252,0.8); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #C9F36A; }
+    main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+    section { padding-top: 48px; margin-top: 48px; border-top: 1px solid rgba(255,255,255,0.1); }
+    section:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans Variable', sans-serif; margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; }
+    h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 800; }
+    .sub { margin-top: 8px; color: rgba(245,247,252,0.74); max-width: 68ch; line-height: 1.58; font-size: 15px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; color: #C9F36A; margin-bottom: 6px; }
+    .pair {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .pair { grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); }
+    }
+    figure { margin: 0; }
+    figcaption {
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(245,247,252,0.65);
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #F2F2EA;
+    }
+    .notes {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(245,247,252,0.82);
+    }
+    .notes strong { color: #fff; display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">wellrun<span>.</span> Phase 1 Creative Refinement Board</div>
+      <nav>
+        <a href="#concept-a">Concept A: High Street</a>
+        <a href="#concept-b">Concept B: Quiet Table</a>
+        <a href="#concept-c">Concept C: Working Day</a>
+        <a href="#partnership">Evolving Partnership</a>
+        <a href="#full-flow">Full Homepage Flow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="concept-a">
+      <div class="tag">CAPABILITIES CONCEPT A (RECOMMENDED)</div>
+      <h2>The Commercial Street Cross-Section</h2>
+      <p class="sub">Solves industry diversity and capability clarity in one stroke. A photorealistic miniature Indian high street (jewellery showroom, clothing boutique, salon, furniture studio) sits seamlessly on Warm Paper, pairing each familiar business with a concrete Wellrun capability.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Desktop (1440px)</figcaption>
+          <a href="boards/concept-a-desktop.jpg" target="_blank"><img src="boards/concept-a-desktop.jpg" alt="Concept A desktop composition" /></a>
+        </figure>
+        <figure>
+          <figcaption>Mobile (390px)</figcaption>
+          <a href="boards/concept-a-mobile.jpg" target="_blank"><img src="boards/concept-a-mobile.jpg" alt="Concept A mobile composition" /></a>
+        </figure>
+      </div>
+      <div class="notes">
+        <div><strong>Why it works</strong>Instantly breaks the warehouse-only perception while preserving Wellrun's museum-grade architectural miniature identity.</div>
+        <div><strong>Restrained motion</strong>Soft warm light focus shifts gently across the four storefronts as you read or hover on desktop; completely natural scroll on mobile.</div>
+      </div>
+    </section>
+
+    <section id="concept-b">
+      <div class="tag">CAPABILITIES CONCEPT B</div>
+      <h2>The Owner's Quiet Table</h2>
+      <p class="sub">Breaks the isometric building rhythm with a warm, tactile overhead photograph of an Indian business owner's teak desk (chai, textile swatches, jewellery tray, minimalist tablet) paired with a crisp 3-number daily clarity glimpse and four operational truths.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Desktop (1440px)</figcaption>
+          <a href="boards/concept-b-desktop.jpg" target="_blank"><img src="boards/concept-b-desktop.jpg" alt="Concept B desktop composition" /></a>
+        </figure>
+        <figure>
+          <figcaption>Mobile (390px)</figcaption>
+          <a href="boards/concept-b-mobile.jpg" target="_blank"><img src="boards/concept-b-mobile.jpg" alt="Concept B mobile composition" /></a>
+        </figure>
+      </div>
+      <div class="notes">
+        <div><strong>Why it works</strong>Strong scale contrast after isometric exteriors; directly embodies the emotional benefit of having clear answers without chasing staff.</div>
+        <div><strong>Restrained motion</strong>Subtle Stageshow-style settling of the 3-number clarity bar when scrolled into view, zero fake UI chores or clicks required.</div>
+      </div>
+    </section>
+
+    <section id="concept-c">
+      <div class="tag">CAPABILITIES CONCEPT C</div>
+      <h2>Inside One Working Day</h2>
+      <p class="sub">Shifts perspective to an intimate, eye-level architectural cutaway looking straight into a sunlit Indian jewellery and silk showroom with a glass partition to the back office, paired with three time-anchored moments showing how processes, connected tools, AI, and custom software work quietly together.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Desktop (1440px)</figcaption>
+          <a href="boards/concept-c-desktop.jpg" target="_blank"><img src="boards/concept-c-desktop.jpg" alt="Concept C desktop composition" /></a>
+        </figure>
+        <figure>
+          <figcaption>Mobile (390px)</figcaption>
+          <a href="boards/concept-c-mobile.jpg" target="_blank"><img src="boards/concept-c-mobile.jpg" alt="Concept C mobile composition" /></a>
+        </figure>
+      </div>
+      <div class="notes">
+        <div><strong>Why it works</strong>Fresh eye-level camera angle prevents isometric fatigue while connecting front-of-house customer experience directly to back-office order.</div>
+        <div><strong>Restrained motion</strong>Gentle ambient highlight along the 10:30 AM / 2:15 PM / 6:00 PM timeline signals with clean reduced-motion fallback.</div>
+      </div>
+    </section>
+
+    <section id="partnership">
+      <div class="tag">LONG-TERM PARTNERSHIP SIGNATURE EXPERIENCE</div>
+      <h2>The Evolving Corner Business</h2>
+      <p class="sub">Architectural continuity proof: the exact same brick-and-teak Indian corner business evolves across three locked-camera stages (Single establishment -> Glass upstairs office expansion -> Connected second showroom with lime trim), proving Wellrun stays alongside the owner across chapters.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Desktop (1440px)</figcaption>
+          <a href="boards/partnership-desktop.jpg" target="_blank"><img src="boards/partnership-desktop.jpg" alt="Evolving partnership desktop composition" /></a>
+        </figure>
+        <figure>
+          <figcaption>Mobile (390px)</figcaption>
+          <a href="boards/partnership-mobile.jpg" target="_blank"><img src="boards/partnership-mobile.jpg" alt="Evolving partnership mobile composition" /></a>
+        </figure>
+      </div>
+      <div class="notes">
+        <div><strong>Technical feasibility</strong>Locked isometric camera + identical street base lets us reveal Stage 1 -> Stage 2 -> Stage 3 cleanly via scroll-linked opacity/mask progress (no scroll-jacking) or a simple 3-step selector on mobile.</div>
+        <div><strong>Emotional payoff</strong>Replaces the repetitive 01-04 list with an immediately readable story of shared growth.</div>
+      </div>
+    </section>
+
+    <section id="full-flow">
+      <div class="tag">END-TO-END REFINED HOMEPAGE FLOW</div>
+      <h2>Complete Page Rhythm (Hero through Contact)</h2>
+      <p class="sub">Demonstrates how the unchanged Hero flows into the refined Downstairs/Upstairs narrative ("Imagine what you could do with fewer interruptions"), the redesigned 6-point conversational Problems band (no numbered list), Capabilities Concept A, the Evolving Partnership, and the simplified Closing Invitation.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Full Homepage Desktop (1440px)</figcaption>
+          <a href="boards/full-desktop.jpg" target="_blank"><img src="boards/full-desktop.jpg" alt="Full homepage flow desktop" /></a>
+        </figure>
+        <figure>
+          <figcaption>Full Homepage Mobile (390px)</figcaption>
+          <a href="boards/full-mobile.jpg" target="_blank"><img src="boards/full-mobile.jpg" alt="Full homepage flow mobile" /></a>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellrun Phase 1 — Concept Boards</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans Variable';
+      src: url('../../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DM Sans Variable';
+      src: url('../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --blue: #174BE8;
+      --lime: #C9F36A;
+      --paper: #F2F2EA;
+      --ink: #17212D;
+      --muted: #4A5568;
+      --cloud: #F5F7FC;
+      --font-display: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; }
+    .h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.09;
+      text-wrap: balance;
+    }
+    .lead {
+      margin-top: 14px;
+      font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+    .eyebrow {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: -0.005em;
+    }
+
+    /* Blend pure #F2F2EA artwork seamlessly */
+    .blend-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    /* Concept A: Commercial High Street */
+    .sec-a { padding: 52px 0 56px; background: var(--paper); }
+    .a-stage { margin-top: 20px; }
+    .a-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(23, 33, 45, 0.12);
+    }
+    .a-item h3 { font-size: 1.06rem; font-weight: 800; line-height: 1.25; margin-top: 6px; }
+    .a-item p { margin-top: 6px; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+    .a-cap-tag { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+    .a-foot {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(23, 33, 45, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Concept B: The Owner's Quiet Table */
+    .sec-b { padding: 52px 0 56px; background: var(--paper); }
+    .b-layout {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .b-photo-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .b-photo-wrap img { display: block; width: 100%; height: auto; }
+    .b-signal {
+      margin-top: 14px;
+      background: var(--ink);
+      color: var(--cloud);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .b-signal-label { font-size: 12px; font-weight: 600; color: var(--lime); }
+    .b-signal-row {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .b-stat strong { display: block; font-family: var(--font-display); font-size: 1.22rem; font-weight: 800; color: #fff; }
+    .b-stat span { display: block; margin-top: 2px; font-size: 12px; color: rgba(245,247,252,0.74); line-height: 1.35; }
+    .b-list { display: flex; flex-direction: column; gap: 18px; }
+    .b-point { padding-top: 16px; border-top: 1px solid rgba(23,33,45,0.12); }
+    .b-point:first-child { padding-top: 0; border-top: 0; }
+    .b-point h3 { font-size: 1.08rem; font-weight: 800; line-height: 1.22; }
+    .b-point p { margin-top: 6px; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+
+    /* Concept C: Inside One Working Day (Eye-level cutaway + crisp ambient signals) */
+    .sec-c { padding: 52px 0 56px; background: var(--paper); }
+    .c-hero-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .c-vignettes {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .c-moment {
+      padding: 18px 0 0;
+      border-top: 1px solid rgba(23,33,45,0.14);
+    }
+    .c-time { font-size: 13px; font-weight: 700; color: var(--blue); }
+    .c-moment h3 { margin-top: 6px; font-size: 1.08rem; font-weight: 800; line-height: 1.24; }
+    .c-moment p { margin-top: 6px; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+    .c-signal-line {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #E6ECE0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    .c-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--blue); flex: none; }
+
+    /* Partnership Evolution Board */
+    .sec-p { padding: 52px 0 56px; background: var(--paper); }
+    .p-stage { margin-top: 20px; }
+    .p-chapters {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(23,33,45,0.12);
+    }
+    .p-chap-num { font-family: var(--font-display); font-size: 13px; font-weight: 800; color: var(--blue); }
+    .p-chap h3 { margin-top: 5px; font-size: 1.08rem; font-weight: 800; }
+    .p-chap p { margin-top: 6px; font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+
+    /* Full Homepage Flow Sections */
+    .hero-mock {
+      background: linear-gradient(to bottom, var(--blue) 0%, var(--blue) 68%, var(--paper) 68%, var(--paper) 100%);
+      padding: 20px 0 36px;
+      color: #fff;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 32px;
+    }
+    .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em; color: #fff; }
+    .logo span { color: var(--lime); }
+    .nav-links { display: none; gap: 28px; align-items: center; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); }
+    .nav-cta { background: var(--lime); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 18px; border-radius: 6px; text-decoration: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: end; }
+    .hero-h1 { font-size: clamp(2rem, 3.6vw, 3.35rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+    .hero-h1 .lime { color: var(--lime); }
+    .hero-sub { margin-top: 16px; font-size: 1.02rem; line-height: 1.58; color: rgba(245,247,252,0.9); max-width: 38ch; }
+    .hero-btn { display: inline-block; margin-top: 24px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 7px; text-decoration: none; }
+    .hero-img { width: 100%; height: auto; display: block; }
+
+    /* Refined Downstairs / Upstairs */
+    .sec-du { padding: 40px 0 56px; background: var(--paper); }
+    .du-grid { margin-top: 28px; display: grid; grid-template-columns: 1fr; gap: 32px; }
+    .du-card img {
+      display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px 12px 0 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+    .du-card h3 { margin-top: 6px; font-size: 1.2rem; font-weight: 800; }
+    .du-card p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 48ch; }
+
+    /* Refined Problems Band — Typographic Statement Grid (No 01-04 list, no cards) */
+    .sec-prob { padding: 52px 0 56px; background: var(--ink); color: var(--cloud); }
+    .prob-h2 { color: #fff; }
+    .prob-h2 span { color: var(--lime); }
+    .prob-lead { color: rgba(245,247,252,0.78); }
+    .prob-statements {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .prob-line {
+      padding: 18px 0;
+      border-top: 1px solid rgba(245,247,252,0.13);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .prob-line strong {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.22;
+    }
+    .prob-line span {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(245,247,252,0.72);
+    }
+
+    /* Closing Band */
+    .sec-close { padding: 52px 0; background: var(--blue); color: #fff; }
+    .close-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    .close-actions { display: flex; flex-direction: column; gap: 12px; max-width: 360px; }
+    .btn-w { display: block; text-align: center; background: var(--lime); color: var(--ink); font-weight: 700; padding: 14px 20px; border-radius: 7px; text-decoration: none; }
+    .btn-e { display: block; text-align: center; border: 1.5px solid rgba(255,255,255,0.45); color: #fff; font-weight: 600; padding: 13px 20px; border-radius: 7px; text-decoration: none; }
+
+    @media (min-width: 1024px) {
+      .wrap { padding: 0 48px; }
+      .nav-links { display: flex; }
+      .hero-grid { grid-template-columns: 0.92fr 1.08fr; gap: 24px; align-items: center; }
+      .a-grid { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+      .b-layout { grid-template-columns: 1.12fr 0.88fr; gap: 48px; }
+      .c-hero-row { grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
+      .c-vignettes { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .p-chapters { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+      .du-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .prob-statements { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+      .close-grid { grid-template-columns: 1.2fr 0.8fr; gap: 56px; }
+      .close-actions { justify-self: end; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="board-root"></div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const view = params.get('view') || 'full';
+
+    const conceptA = `
+      <section class="sec-a">
+        <div class="wrap">
+          <div class="eyebrow">Understand the business first. Apply technology second.</div>
+          <h2 class="h2" style="margin-top:8px;">Different businesses. The same quiet relief.</h2>
+          <p class="lead">Whether you run a jewellery showroom, a clothing chain, a salon, a furniture studio, or a distribution floor, we simplify how daily work moves before bringing in the right technology.</p>
+          <div class="a-stage">
+            <img class="blend-art" src="../artwork/concept-a-high-street.jpg" alt="Miniature Indian commercial high street with jewellery, clothing, salon, and furniture businesses" />
+          </div>
+          <div class="a-grid">
+            <div class="a-item">
+              <div class="a-cap-tag">Connect existing tools</div>
+              <h3>Jewellery &amp; retail counters</h3>
+              <p>Link billing, stock updates, and daily rates so showroom staff answer customers immediately without calling the back office.</p>
+            </div>
+            <div class="a-item">
+              <div class="a-cap-tag">Automate repetitive work</div>
+              <h3>Clothing &amp; multi-branch stores</h3>
+              <p>Low-stock alerts, supplier follow-ups, and branch transfers happen automatically instead of living in someone's notebook.</p>
+            </div>
+            <div class="a-item">
+              <div class="a-cap-tag">Practical AI behind the scenes</div>
+              <h3>Salons &amp; service teams</h3>
+              <p>AI quietly sorts incoming client requests, reminders, and repeat schedules so your front desk focuses on the person in front of them.</p>
+            </div>
+            <div class="a-item">
+              <div class="a-cap-tag">Custom software &amp; clarity</div>
+              <h3>Furniture &amp; made-to-order workshops</h3>
+              <p>When off-the-shelf software does not fit, we build simple tools tailored to your floor and give you clear visibility into margins and timelines.</p>
+            </div>
+          </div>
+          <div class="a-foot">
+            <span>Process simplification</span>
+            <span>Connecting tools you already pay for</span>
+            <span>Automation &amp; practical AI</span>
+            <span>Custom software where needed</span>
+            <span>Clearer owner decisions</span>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const conceptB = `
+      <section class="sec-b">
+        <div class="wrap">
+          <div class="eyebrow">Understand the business first. Apply technology second.</div>
+          <h2 class="h2" style="margin-top:8px;">Clear answers on your desk, without chasing four people.</h2>
+          <p class="lead">Good technology should make your business quieter, not busier. We fix the routine first, then connect or build only what helps your team move faster and helps you decide with confidence.</p>
+          <div class="b-layout">
+            <div>
+              <div class="b-photo-wrap">
+                <img src="../artwork/concept-b-quiet-table.jpg" alt="Owner's sunlit teak desk with chai, textile swatches, jewellery tray, and minimalist tablet" />
+              </div>
+              <div class="b-signal">
+                <div class="b-signal-label">What replaces an hour of phone calls</div>
+                <div class="b-signal-row">
+                  <div class="b-stat"><strong>3 stores</strong><span>Live sales &amp; stock synced from existing billing</span></div>
+                  <div class="b-stat"><strong>2 items</strong><span>Only the exceptions that truly need your nod</span></div>
+                  <div class="b-stat"><strong>1 view</strong><span>Margins, pending orders &amp; cash flow in one place</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="b-list">
+              <div class="b-point">
+                <h3>Simplify the process before buying software</h3>
+                <p>Most operational delays are habit problems, not software problems. We remove unnecessary handoffs before touching a single tool.</p>
+              </div>
+              <div class="b-point">
+                <h3>Connect the tools you already pay for</h3>
+                <p>Billing, accounting, stock, and customer messages start talking to each other so nobody enters the same order twice.</p>
+              </div>
+              <div class="b-point">
+                <h3>Automate repeat work &amp; apply practical AI</h3>
+                <p>Routine follow-ups, daily summaries, and messy incoming requests run quietly in the background without adding another app for staff to learn.</p>
+              </div>
+              <div class="b-point">
+                <h3>Build custom software only where standard tools fall short</h3>
+                <p>When your business has a workflow off-the-shelf software cannot handle, we build a clean, focused tool around how your team actually works.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const conceptC = `
+      <section class="sec-c">
+        <div class="wrap">
+          <div class="eyebrow">Understand the business first. Apply technology second.</div>
+          <h2 class="h2" style="margin-top:8px;">What changes across one ordinary working day.</h2>
+          <p class="lead">You never have to turn your business into a tech company. We work quietly behind the scenes so every part of the day runs with less friction.</p>
+          <div class="c-hero-row">
+            <div>
+              <img class="blend-art" src="../artwork/concept-c-showroom-section.jpg" alt="Eye-level architectural cutaway of an Indian jewellery and silk showroom with organised back office" />
+            </div>
+            <div>
+              <div class="eyebrow">Front counter to back office</div>
+              <h3 style="margin-top:8px;font-size:1.55rem;font-weight:800;line-height:1.18;">When the counter and back room share the same truth, customers feel it immediately.</h3>
+              <p class="lead" style="margin-top:12px;">Staff stop walking back and forth to verify stock, pricing, or order status. Customers get faster answers, and work moves forward without waiting for the owner.</p>
+            </div>
+          </div>
+          <div class="c-vignettes">
+            <div class="c-moment">
+              <div class="c-time">10:30 AM · Customer enquiry</div>
+              <h3>Processes simplified &amp; tools connected</h3>
+              <p>A walk-in or message at the showroom links straight to stock and billing. No paper slips copied twice, no waiting on a phone call.</p>
+              <div class="c-signal-line"><span class="c-dot"></span> Existing billing + stock connected</div>
+            </div>
+            <div class="c-moment">
+              <div class="c-time">2:15 PM · Repeat afternoon follow-ups</div>
+              <h3>Automation &amp; practical AI take the heavy lifting</h3>
+              <p>Supplier reminders, appointment confirmations, and messy incoming requests are sorted quietly so your staff focus on high-value work.</p>
+              <div class="c-signal-line"><span class="c-dot"></span> Quiet automation &amp; AI in the background</div>
+            </div>
+            <div class="c-moment">
+              <div class="c-time">6:00 PM · Owner decisions</div>
+              <h3>Custom tools &amp; clear business visibility</h3>
+              <p>Where off-the-shelf tools miss the mark, custom software fills the gap, giving you clear numbers on margins, delays, and branch performance.</p>
+              <div class="c-signal-line"><span class="c-dot"></span> Built for your exact workflow</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const partnership = `
+      <section class="sec-p" style="border-top:1px solid rgba(23,33,45,0.1);">
+        <div class="wrap">
+          <div class="eyebrow">Long-term partnership</div>
+          <h2 class="h2" style="margin-top:8px;">One partner as your business grows.</h2>
+          <p class="lead">Most vendors disappear once software is installed. We stay alongside you as your team grows, your operations expand, and new locations open.</p>
+          <div class="p-stage">
+            <img class="blend-art" src="../artwork/partnership-evolution-triptych.jpg" alt="The exact same Indian corner business evolving across three architectural stages: single store, upstairs office expansion, and second connected showroom" />
+          </div>
+          <div class="p-chapters">
+            <div class="p-chap">
+              <div class="p-chap-num">Stage 01 · Single establishment</div>
+              <h3>Start with one real bottleneck</h3>
+              <p>We sit with your team on the floor, simplify the routine slowing everyone down, and fix what matters most first.</p>
+            </div>
+            <div class="p-chap">
+              <div class="p-chap-num">Stage 02 · Growing team</div>
+              <h3>Keep clarity as headcount rises</h3>
+              <p>As new staff join and responsibilities split, your systems evolve so daily work stays organised without landing back on you.</p>
+            </div>
+            <div class="p-chap">
+              <div class="p-chap-num">Stage 03 · Second location &amp; beyond</div>
+              <h3>Expand without multiplying chaos</h3>
+              <p>When you open a second showroom, branch, or product line, we connect the new unit to the same steady foundation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const fullPage = `
+      <section class="hero-mock">
+        <div class="wrap">
+          <div class="nav-bar">
+            <div class="logo">wellrun<span>.</span></div>
+            <div class="nav-links">
+              <span>Inside the business</span>
+              <span>What we do</span>
+              <span>Partnership</span>
+              <a class="nav-cta" href="#contact">Let's talk</a>
+            </div>
+          </div>
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-h1">Spend less time<br/>running your business.<br/>Spend more time <span class="lime">growing it.</span></h1>
+              <p class="hero-sub">Your technology partner for simpler operations, more productive teams and better business decisions.</p>
+              <a class="hero-btn" href="#contact">Talk about your business</a>
+            </div>
+            <div>
+              <img class="hero-img" src="../../../public/explore/bridge/building-cutout.webp" alt="Approved Wellrun architectural miniature hero" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-du">
+        <div class="wrap">
+          <h2 class="h2">Imagine what you could do with fewer interruptions.</h2>
+          <p class="lead">Your team knows what needs to happen next. Customers get answers faster. And you have more time to work on the things that move your business forward.</p>
+          <div class="du-grid">
+            <div class="du-card">
+              <img src="../../../public/explore/miniature-floor-ops.jpg" alt="Staff working confidently downstairs" />
+              <div class="eyebrow" style="margin-top:8px;">Downstairs on the floor</div>
+              <h3>Your team knows what happens next</h3>
+              <p>Orders, enquiries, and handovers follow clear routines everyone trusts, so small decisions stop piling up at your door.</p>
+            </div>
+            <div class="du-card">
+              <img src="../../../public/explore/miniature-owner-office.jpg" alt="Business owner having an uninterrupted conversation upstairs" />
+              <div class="eyebrow" style="margin-top:8px;">Upstairs with full attention</div>
+              <h3>Time for the work only you can do</h3>
+              <p>Meet key suppliers, plan new lines, or guide your team without a phone call breaking your focus every ten minutes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-prob">
+        <div class="wrap">
+          <h2 class="h2 prob-h2">What keeps landing <span>back on your desk?</span></h2>
+          <p class="lead prob-lead">Growing businesses rarely struggle because of a lack of effort. They outgrow the informal habits that worked when the team was smaller.</p>
+          <div class="prob-statements">
+            <div class="prob-line">
+              <strong>Your team keeps coming to you for answers.</strong>
+              <span>Pricing, exceptions, and past promises still live in your head instead of somewhere your staff can check.</span>
+            </div>
+            <div class="prob-line">
+              <strong>The same work gets done twice.</strong>
+              <span>Details arrive on a message or slip, get written into a register, and get typed again for billing or dispatch.</span>
+            </div>
+            <div class="prob-line">
+              <strong>You find out about problems too late.</strong>
+              <span>A delayed delivery, missing stock, or unhappy customer reaches you only after it has already escalated.</span>
+            </div>
+            <div class="prob-line">
+              <strong>You are paying for software your team barely uses.</strong>
+              <span>Tools were bought with good intentions, but they never fit how your people actually work on a busy day.</span>
+            </div>
+            <div class="prob-line">
+              <strong>Decisions take hours of collecting information.</strong>
+              <span>To know margins, pending payments, or branch numbers, you have to ask three people and wait until evening.</span>
+            </div>
+            <div class="prob-line">
+              <strong>As your business grows, so does your workload.</strong>
+              <span>Every new hire, product line, or store adds more coordination to your day instead of freeing you up.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      ${conceptA}
+      ${partnership}
+
+      <section id="contact" class="sec-close">
+        <div class="wrap">
+          <div class="close-grid">
+            <div>
+              <h2 class="h2" style="color:#fff;">Let's talk about your business.</h2>
+              <p class="lead" style="color:rgba(245,247,252,0.88);">Tell us what's slowing you down or what you'd like to improve. We'll explore what we can do together.</p>
+            </div>
+            <div class="close-actions">
+              <a class="btn-w" href="#">Message us on WhatsApp</a>
+              <a class="btn-e" href="#">Email hello@wellrun.in</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const map = { a: conceptA, b: conceptB, c: conceptC, partnership, full: fullPage };
+    document.getElementById('board-root').innerHTML = map[view] || fullPage;
+  </script>
+</body>
+</html>

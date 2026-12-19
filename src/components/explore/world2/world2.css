@@ -1,0 +1,770 @@
+/* Scoped styles for /explore/world-2 — Refined Wellrun Experience */
+
+.w2-wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.w2-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #174BE8;
+}
+
+.w2-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.05vw, 2.7rem);
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+  color: #17212D;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.w2-h2--light {
+  color: #F5F7FC;
+}
+
+.w2-lead {
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.12vw, 1.06rem);
+  line-height: 1.62;
+  color: #4A5568;
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.w2-lead--light {
+  color: rgba(245, 247, 252, 0.84);
+}
+
+/* 1. Downstairs & Upstairs — Asymmetric Staggered Diptych on Warm Paper */
+.w2-inside {
+  background: #F2F2EA;
+  padding: 20px 0 52px;
+}
+
+.w2-inside-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.w2-diptych {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.w2-scene {
+  margin: 0;
+}
+
+.w2-scene-frame {
+  position: relative;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.w2-scene-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.w2-scene-cap {
+  margin-top: 6px;
+}
+
+.w2-scene-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #174BE8;
+}
+
+.w2-scene-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.45vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: #17212D;
+}
+
+.w2-scene-copy {
+  margin: 7px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A5568;
+  max-width: 46ch;
+}
+
+/* 2. Business Problems — Compact Typographic Rhythm on Dark Ink (No numbered list, no cards) */
+.w2-problems {
+  background: #17212D;
+  color: #F5F7FC;
+  padding: 48px 0 52px;
+}
+
+.w2-prob-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.w2-prob-h2 span {
+  color: #C9F36A;
+}
+
+.w2-prob-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.w2-prob-item {
+  padding: 15px 0;
+  border-top: 1px solid rgba(245, 247, 252, 0.12);
+}
+
+.w2-prob-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.w2-prob-item:last-child {
+  padding-bottom: 0;
+}
+
+.w2-prob-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.w2-prob-line em {
+  font-style: normal;
+  color: #C9F36A;
+}
+
+.w2-prob-note {
+  margin: 5px 0 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.54;
+  color: rgba(245, 247, 252, 0.74);
+  max-width: 44ch;
+}
+
+/* 3. Capabilities — Living Indian Commercial Street */
+.w2-street {
+  background: #F2F2EA;
+  padding: 52px 0 56px;
+}
+
+.w2-street-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.w2-street-stage {
+  margin-top: 24px;
+}
+
+/* Mobile-first panning architectural close-up viewport (keeps full miniature detail on 320-430px phones) */
+.w2-street-viewport {
+  overflow: hidden;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  margin-right: -20px;
+}
+
+.w2-street-track {
+  width: 215%;
+  transform: translateX(var(--mobile-pan, 0%));
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.w2-street-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.w2-street-rail {
+  display: none;
+}
+
+.w2-shop-nav {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  border-bottom: 1px solid rgba(23, 33, 45, 0.12);
+}
+
+.w2-shop-btn {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 10px 4px;
+  margin-bottom: -1px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #4A5568;
+  cursor: pointer;
+  text-align: center;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.w2-shop-btn:hover {
+  color: #17212D;
+}
+
+.w2-shop-btn.is-active {
+  color: #174BE8;
+  border-bottom-color: #174BE8;
+}
+
+.w2-shop-btn:focus-visible {
+  outline: 2px solid #174BE8;
+  outline-offset: 2px;
+}
+
+.w2-shop-full {
+  display: none;
+}
+
+.w2-shop-short {
+  display: inline;
+}
+
+.w2-street-story {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-height: 148px;
+}
+
+.w2-story-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.75vw, 1.52rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: #17212D;
+}
+
+.w2-story-body {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A5568;
+  max-width: 54ch;
+}
+
+.w2-story-meta {
+  padding-top: 14px;
+  border-top: 1px solid rgba(23, 33, 45, 0.1);
+}
+
+.w2-story-meta-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #174BE8;
+}
+
+.w2-story-meta-val {
+  margin: 5px 0 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #17212D;
+}
+
+.w2-story-note {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4A5568;
+}
+
+/* 4. Long-Term Partnership — Pixel-Locked Evolving Corner Business */
+.w2-evo {
+  background: #EAEAE0;
+  padding: 52px 0 56px;
+}
+
+.w2-evo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.w2-evo-visual {
+  width: 100%;
+}
+
+.w2-evo-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 594 / 385;
+  overflow: visible;
+}
+
+.w2-evo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.w2-evo-s1 {
+  z-index: 1;
+}
+
+/* Vertical architectural rise revealing the glass upstairs office directly onto the corner shop */
+.w2-evo-s2 {
+  z-index: 2;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 880ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w2-evo-s2.is-revealed {
+  clip-path: inset(0% 0 0 0);
+}
+
+/* Horizontal architectural extension revealing the glass bridge and second showroom next door */
+.w2-evo-s3 {
+  z-index: 3;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 920ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w2-evo-s3.is-revealed {
+  clip-path: inset(0 0% 0 0);
+}
+
+.w2-evo-controls {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid rgba(23, 33, 45, 0.12);
+  padding-top: 12px;
+}
+
+.w2-evo-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4A5568;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.w2-evo-btn:hover {
+  color: #17212D;
+}
+
+.w2-evo-btn.is-active {
+  color: #174BE8;
+}
+
+.w2-evo-btn:focus-visible {
+  outline: 2px solid #174BE8;
+  outline-offset: 2px;
+}
+
+.w2-evo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(23, 33, 45, 0.24);
+  flex: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.w2-evo-btn.is-active .w2-evo-dot {
+  background: #174BE8;
+  transform: scale(1.25);
+}
+
+.w2-evo-readout {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 33, 45, 0.14);
+  min-height: 138px;
+}
+
+.w2-evo-stage-tag {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: #174BE8;
+}
+
+.w2-evo-stage-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 1.55vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: #17212D;
+}
+
+.w2-evo-stage-body {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A5568;
+  max-width: 46ch;
+}
+
+/* 5. Closing Invitation & Footer */
+.w2-close {
+  background: #174BE8;
+  color: #F5F7FC;
+  padding: 52px 0 56px;
+}
+
+.w2-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.w2-close-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+}
+
+.w2-btn-lime {
+  display: inline-flex;
+  min-height: 48px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #C9F36A;
+  color: #17212D;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.w2-btn-lime:hover {
+  background: #B8E74F;
+}
+
+.w2-btn-outline {
+  display: inline-flex;
+  min-height: 46px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1.5px solid rgba(245, 247, 252, 0.44);
+  color: #F5F7FC;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.w2-btn-outline:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.w2-close-meta {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: rgba(245, 247, 252, 0.82);
+}
+
+.w2-footer {
+  background: #17212D;
+  color: rgba(245, 247, 252, 0.72);
+  border-top: 1px solid rgba(245, 247, 252, 0.1);
+  padding: 28px 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+.w2-footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.w2-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.w2-footer-links a {
+  color: rgba(245, 247, 252, 0.82);
+  text-decoration: none;
+}
+
+.w2-footer-links a:hover {
+  color: #C9F36A;
+}
+
+@media (min-width: 640px) {
+  .w2-wrap {
+    padding: 0 32px;
+  }
+
+  .w2-shop-full {
+    display: inline;
+  }
+
+  .w2-shop-short {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .w2-street-viewport {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    overflow: visible;
+  }
+
+  .w2-street-track {
+    width: 100%;
+    transform: none;
+  }
+
+  .w2-street-rail {
+    display: block;
+    position: relative;
+    height: 3px;
+    margin-top: 4px;
+    background: rgba(23, 33, 45, 0.1);
+    border-radius: 2px;
+  }
+
+  .w2-street-indicator {
+    position: absolute;
+    top: 0;
+    width: 16%;
+    height: 3px;
+    border-radius: 2px;
+    background: #174BE8;
+    transform: translateX(-50%);
+    transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .w2-shop-nav {
+    margin-top: 0;
+    border-bottom: 0;
+  }
+
+  .w2-shop-btn {
+    border-bottom: 0;
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .w2-wrap {
+    padding: 0 48px;
+  }
+
+  .w2-inside {
+    padding: 28px 0 80px;
+  }
+
+  .w2-inside-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+
+  .w2-diptych {
+    margin-top: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px;
+  }
+
+  /* Intentional spatial stagger: upstairs scene sits slightly lower for visual rhythm */
+  .w2-scene--upstairs {
+    margin-top: 36px;
+  }
+
+  .w2-problems {
+    padding: 72px 0 76px;
+  }
+
+  .w2-prob-grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 56px;
+  }
+
+  .w2-prob-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .w2-prob-item:nth-child(1),
+  .w2-prob-item:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .w2-street {
+    padding: 76px 0 80px;
+  }
+
+  .w2-street-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+  }
+
+  .w2-street-story {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(23, 33, 45, 0.12);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 48px;
+    min-height: 112px;
+  }
+
+  .w2-story-meta {
+    padding-top: 0;
+    border-top: 0;
+    padding-left: 28px;
+    border-left: 1px solid rgba(23, 33, 45, 0.12);
+  }
+
+  .w2-evo {
+    padding: 80px 0 84px;
+  }
+
+  .w2-evo-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 56px;
+  }
+
+  .w2-close {
+    padding: 68px 0 72px;
+  }
+
+  .w2-close-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 56px;
+  }
+
+  .w2-close-actions {
+    justify-self: end;
+    width: 100%;
+  }
+
+  .w2-close-meta {
+    text-align: center;
+  }
+
+  .w2-footer-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 359px) {
+  .w2-wrap {
+    padding: 0 16px;
+  }
+
+  .w2-street-viewport {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .w2-shop-btn {
+    font-size: 11.5px;
+    padding: 9px 2px;
+  }
+
+  .w2-evo-btn {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w2-street-track,
+  .w2-street-indicator,
+  .w2-evo-s2,
+  .w2-evo-s3,
+  .w2-btn-lime,
+  .w2-btn-outline {
+    transition: none;
+  }
+}
