@@ -1,0 +1,403 @@
+/* Scoped styles for HardwareCounterDemo — grounded 8x4 plywood still life, compact single-screen mobile fit */
+
+.hc-section {
+  background: linear-gradient(180deg, #F2F2EA 0%, #EAE5D9 100%);
+  color: #17212D;
+  padding: 16px 0 44px;
+}
+
+.hc-wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hc-head {
+  max-width: 680px;
+}
+
+.hc-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #17212D;
+  margin: 0;
+}
+
+.hc-lead {
+  margin: 8px 0 0;
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+  line-height: 1.5;
+  color: #4A5568;
+}
+
+/* Open studio surface */
+.hc-studio {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+/* Physical 8x4 plywood stack + freestanding overlapping digital stock readout */
+.hc-physical {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+
+.hc-ply-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Compact freestanding physical digital stock readout overlapping lower-front edge */
+.hc-readout {
+  position: absolute;
+  left: 6px;
+  bottom: 2px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 14px 9px;
+  border-radius: 6px;
+  background: #17212D;
+  color: #F5F7FC;
+  border-bottom: 3px solid #C9F36A;
+  box-shadow:
+    0 12px 24px -10px rgba(23, 33, 45, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hc-readout-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 252, 0.72);
+  line-height: 1.25;
+}
+
+.hc-readout-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #F5F7FC;
+  font-variant-numeric: tabular-nums;
+  transition: color 180ms ease;
+}
+
+.hc-readout-num[data-allocated='true'] {
+  color: #C9F36A;
+}
+
+/* Reserve width cleanly so delta never causes readout jump */
+.hc-readout-delta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #C9F36A;
+  min-width: 24px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.hc-readout-delta[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Right / lower counter column */
+.hc-counter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Plain inline order line + quantity stepper */
+.hc-order-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(23, 33, 45, 0.14);
+}
+
+.hc-order-item {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-weight: 700;
+  color: #17212D;
+  letter-spacing: -0.01em;
+}
+
+.hc-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 33, 45, 0.2);
+  overflow: hidden;
+  height: 40px;
+}
+
+.hc-step-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 36px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #17212D;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.hc-step-btn:hover:not(:disabled) {
+  background: rgba(23, 33, 45, 0.07);
+}
+
+.hc-step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.hc-step-val {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #17212D;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Action row: single main button ('Confirm order' -> 'Replay order') + full-contrast Estimate/Bill */
+.hc-action-bill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.hc-main-btn {
+  appearance: none;
+  border: 0;
+  min-height: 46px;
+  min-width: 152px;
+  padding: 0 22px;
+  border-radius: 7px;
+  background: #C9F36A;
+  color: #17212D;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(23, 33, 45, 0.35);
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.hc-main-btn:hover {
+  background: #B8E74F;
+}
+
+.hc-main-btn:active {
+  transform: scale(0.98);
+}
+
+.hc-main-btn[data-confirmed='true'] {
+  background: #17212D;
+  color: #C9F36A;
+}
+
+.hc-main-btn[data-confirmed='true']:hover {
+  background: #233245;
+}
+
+.hc-step-btn:focus-visible,
+.hc-main-btn:focus-visible {
+  outline: 2px solid #174BE8;
+  outline-offset: 2px;
+}
+
+/* Full-contrast Estimate -> Bill typography (zero fade, zero layout shift) */
+.hc-bill-type {
+  text-align: right;
+  opacity: 1;
+}
+
+.hc-bill-caption {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3E4C5E;
+  font-variant-numeric: tabular-nums;
+  transition: color 180ms ease;
+}
+
+.hc-bill-type[data-billed='true'] .hc-bill-caption {
+  color: #174BE8;
+}
+
+.hc-bill-total {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.028em;
+  color: #17212D;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+  transition: color 180ms ease;
+}
+
+/* Stacked grid slot guarantees zero vertical layout jump between incoming and outgoing bubbles */
+.hc-wa-slot {
+  display: grid;
+}
+
+.hc-wa-bubble {
+  grid-area: 1 / 1;
+  padding: 12px 16px;
+  box-shadow: 0 8px 18px -12px rgba(23, 33, 45, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.hc-wa-bubble[data-active='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Warm white incoming customer WhatsApp bubble */
+.hc-wa-bubble--in {
+  background: #FFFDF8;
+  border: 1px solid rgba(23, 33, 45, 0.14);
+  border-radius: 4px 12px 12px 12px;
+}
+
+/* Green outgoing WhatsApp confirmation bubble */
+.hc-wa-bubble--out {
+  background: #DCF8C6;
+  border: 1px solid rgba(28, 86, 24, 0.18);
+  border-radius: 12px 12px 4px 12px;
+}
+
+.hc-wa-label {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.hc-wa-label--in {
+  color: #4A5568;
+}
+
+.hc-wa-label--out {
+  color: #1F5B22;
+}
+
+.hc-wa-text {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.44;
+  font-weight: 500;
+  color: #17212D;
+}
+
+.hc-closing {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.55vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #17212D;
+  max-width: 50ch;
+}
+
+@media (min-width: 1024px) {
+  .hc-section {
+    padding: 24px 0 72px;
+  }
+
+  .hc-wrap {
+    padding: 0 48px;
+  }
+
+  .hc-studio {
+    margin-top: 30px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+    gap: 48px;
+  }
+
+  .hc-physical {
+    margin: 0;
+  }
+
+  .hc-counter {
+    margin: 0;
+    gap: 18px;
+  }
+
+  .hc-readout {
+    left: 14px;
+    bottom: 6px;
+    padding: 10px 18px 11px;
+  }
+
+  .hc-closing {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hc-wrap {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hc-wrap {
+    padding: 0 16px;
+  }
+
+  .hc-main-btn {
+    padding: 0 16px;
+    min-width: 138px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-readout-num,
+  .hc-readout-delta,
+  .hc-bill-caption,
+  .hc-bill-total,
+  .hc-wa-bubble {
+    transition: none;
+  }
+}

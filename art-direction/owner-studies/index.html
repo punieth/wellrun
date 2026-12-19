@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wellrun — Below-Hero Owner Studies (Creative Reset)</title>
+  <style>
+    :root {
+      --blue: #174BE8;
+      --ink: #17212D;
+      --muted: #4A5568;
+      --paper: #F2F2EA;
+      --cloud: #F5F7FC;
+      --lime: #C9F36A;
+      --line: rgba(23, 33, 45, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'DM Sans', 'Segoe UI', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 36px 24px 32px;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+    header h1 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; }
+    header h1 span { color: var(--lime); }
+    header p { margin-top: 8px; max-width: 68ch; color: rgba(255,255,255,0.88); font-size: 0.98rem; }
+    nav {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+    nav a:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    main { padding: 36px 24px 64px; }
+    .influences {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+    .influences h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .influences p { font-size: 0.92rem; color: var(--muted); }
+    .study {
+      margin-bottom: 56px;
+      padding-top: 28px;
+      border-top: 2px solid var(--ink);
+    }
+    .study-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 960px) {
+      .study-head { grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: end; }
+    }
+    .study-tag { font-size: 0.82rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
+    .study h2 { font-size: clamp(1.4rem, 2.2vw, 1.95rem); letter-spacing: -0.025em; margin-top: 4px; }
+    .study-notes { font-size: 0.93rem; color: var(--muted); }
+    .study-notes strong { color: var(--ink); }
+    .boards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .boards { grid-template-columns: 1fr 310px; gap: 24px; }
+    }
+    figure {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+    }
+    figcaption a { color: var(--blue); text-decoration: none; }
+    figure img { display: block; width: 100%; height: auto; }
+    .montage-wrap {
+      margin-top: 20px;
+      border-top: 2px solid var(--ink);
+      padding-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>wellrun<span>.</span> Below-Hero Owner Studies</h1>
+      <p>Three fundamentally distinct creative directions starting immediately below the unchanged Architectural Bridge hero and flowing through contact. Static concept boards only.</p>
+      <nav>
+        <a href="#dir-a">A · Inside the Building</a>
+        <a href="#dir-b">B · The Uninterrupted Afternoon</a>
+        <a href="#dir-c">C · The Floor &amp; The Almanac</a>
+        <a href="#montage">Side-by-Side Montage (all.jpg)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="influences">
+      <h2>Visual Storytelling Influences Studied</h2>
+      <p>
+        <strong>Apple</strong> (single-idea spatial close-ups and deliberate light-to-dark rhythm) ·
+        <strong>Linear</strong> (narrative ordered around how a real day flows rather than feature lists) ·
+        <strong>Snøhetta</strong> (architectural poise and calm negative space) ·
+        <strong>Kinfolk &amp; Monocle</strong> (tactile natural-light still life and warm editorial ink-and-wash craft) ·
+        <strong>Obys &amp; Studio Freight</strong> (monumental Swiss typographic cadence that carries a brand without cards) ·
+        <strong>Wise &amp; Monzo</strong> (plain-spoken human positioning paired with confident brand colour).
+      </p>
+    </section>
+
+    <section id="dir-a" class="study">
+      <div class="study-head">
+        <div>
+          <div class="study-tag">Direction A</div>
+          <h2>Inside the Building</h2>
+        </div>
+        <div class="study-notes">
+          <p><strong>Narrative:</strong> Steps directly inside the hero's miniature workplace to show how small counter and store-room decisions quietly climb the stairs to the owner, then shifts to staff independence and Wellrun sitting side-by-side with the team.</p>
+          <p style="margin-top:6px;"><strong>Purposeful motion idea:</strong> Scroll-linked architectural push-in from the hero miniature directly into the ground-floor counter and upstairs glass cabin, crossfading gently into the interior diorama.</p>
+        </div>
+      </div>
+      <div class="boards">
+        <figure>
+          <figcaption><span>Desktop (1440px)</span><a href="a-desktop.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="a-desktop.jpg" target="_blank"><img src="a-desktop.jpg" alt="Direction A Desktop" /></a>
+        </figure>
+        <figure>
+          <figcaption><span>Mobile (390px)</span><a href="a-mobile.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="a-mobile.jpg" target="_blank"><img src="a-mobile.jpg" alt="Direction A Mobile" /></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="dir-b" class="study">
+      <div class="study-head">
+        <div>
+          <div class="study-tag">Direction B</div>
+          <h2>The Uninterrupted Afternoon</h2>
+        </div>
+        <div class="study-notes">
+          <p><strong>Narrative:</strong> Moves into the owner's own chair through tactile natural-light still life: cold chai and a glowing face-up phone contrasted with a golden 4 PM afternoon, steaming chai, a face-down phone, and floor plans for the next chapter, followed by a candid partner's letter.</p>
+          <p style="margin-top:6px;"><strong>Purposeful motion idea:</strong> Subtle daylight shift on scroll as the warm window light angles across the teak desk and the phone settles quietly face-down.</p>
+        </div>
+      </div>
+      <div class="boards">
+        <figure>
+          <figcaption><span>Desktop (1440px)</span><a href="b-desktop.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="b-desktop.jpg" target="_blank"><img src="b-desktop.jpg" alt="Direction B Desktop" /></a>
+        </figure>
+        <figure>
+          <figcaption><span>Mobile (390px)</span><a href="b-mobile.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="b-mobile.jpg" target="_blank"><img src="b-mobile.jpg" alt="Direction B Mobile" /></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="dir-c" class="study">
+      <div class="study-head">
+        <div>
+          <div class="study-tag">Direction C · Wildcard</div>
+          <h2>The Floor &amp; The Almanac</h2>
+        </div>
+        <div class="study-notes">
+          <p><strong>Narrative:</strong> Breaks the miniature formula completely with bold Swiss-editorial overheard shopfloor sentences and modern Monocle/New Yorker ink-and-wash illustrations in strict Wellrun palette, turning the page into a confident, unmistakable business almanac.</p>
+          <p style="margin-top:6px;"><strong>Purposeful motion idea:</strong> Measured typographic cadence reveal where each overheard line settles into full ink opacity one beat at a time on scroll while the gouache cobalt-and-lime ink layers print into place.</p>
+        </div>
+      </div>
+      <div class="boards">
+        <figure>
+          <figcaption><span>Desktop (1440px)</span><a href="c-desktop.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="c-desktop.jpg" target="_blank"><img src="c-desktop.jpg" alt="Direction C Desktop" /></a>
+        </figure>
+        <figure>
+          <figcaption><span>Mobile (390px)</span><a href="c-mobile.jpg" target="_blank">Open full JPG</a></figcaption>
+          <a href="c-mobile.jpg" target="_blank"><img src="c-mobile.jpg" alt="Direction C Mobile" /></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="montage" class="montage-wrap">
+      <div class="study-head">
+        <div>
+          <div class="study-tag">Overview</div>
+          <h2>All Three Directions Side by Side</h2>
+        </div>
+      </div>
+      <figure>
+        <figcaption><span>Compact Montage (all.jpg)</span><a href="all.jpg" target="_blank">Open full JPG</a></figcaption>
+        <a href="all.jpg" target="_blank"><img src="all.jpg" alt="All three directions montage" /></a>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

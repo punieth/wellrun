@@ -1,0 +1,284 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import '@components/explore/world1/world1.css';
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import PartnerHero from '@components/explore/partner/PartnerHero.astro';
+import World1Header from '@components/explore/world1/World1Header.astro';
+import World1Operations from '@components/explore/world1/World1Operations.astro';
+import { contactConfig, getEmailLink, getWhatsAppLink } from '@/config/contact';
+
+const title = 'wellrun | Spend less time running your business. Spend more time growing it.';
+const description =
+  'Your technology partner for simpler operations, more productive teams and better business decisions.';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const emailHref = getEmailLink({ subject: 'Conversation about my business' });
+
+const deskFriction = [
+  {
+    num: '01',
+    title: 'Questions only you can answer',
+    body: 'Rates, past commitments, and exceptions live in your head instead of a shared place your staff can trust.',
+  },
+  {
+    num: '02',
+    title: 'Work entered twice and still missed',
+    body: 'An enquiry arrives on WhatsApp, gets copied into a register, then re-typed for billing and dispatch.',
+  },
+  {
+    num: '03',
+    title: 'Blind spots until a customer calls',
+    body: 'You hear about a delayed order, missing item, or stuck job only when someone escalates straight to you.',
+  },
+  {
+    num: '04',
+    title: 'Growth that adds daily chaos',
+    body: 'Every new hire, product line, or branch multiplies the follow-ups instead of multiplying what your team delivers.',
+  },
+];
+
+const partnershipSteps = [
+  {
+    num: '01',
+    title: 'Start on your floor',
+    body: 'We sit with your staff and watch how a normal busy day actually unfolds before suggesting anything.',
+  },
+  {
+    num: '02',
+    title: 'Fix one real bottleneck first',
+    body: 'No giant overhaul. We focus on one routine that immediately takes pressure off you and your team.',
+  },
+  {
+    num: '03',
+    title: 'Work beside your staff',
+    body: 'We test every improvement on real daily orders and stay hands-on until your team runs it comfortably on their own.',
+  },
+  {
+    num: '04',
+    title: 'Stay for the next chapter',
+    body: 'As you add people, products, or a second unit, we stay alongside you as your long-term technology partner.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-dvh bg-[#F2F2EA] text-[#17212D] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-[#C9F36A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#17212D]"
+    >
+      Skip to main content
+    </a>
+
+    <World1Header />
+
+    <main id="main-content">
+      {/* Unchanged approved Architectural Bridge hero */}
+      <PartnerHero />
+
+      {/* 1. Floor vs Owner's Room (Kept images 07 + 08, borderless) */}
+      <section id="the-shift" class="w1-shift scroll-mt-16" aria-labelledby="w1-shift-heading">
+        <div class="w1-wrap">
+          <div class="w1-shift-head">
+            <h2 id="w1-shift-heading" class="w1-h2">
+              The floor runs on its own. You finally get your office back.
+            </h2>
+            <p class="w1-lead">
+              When everyday work depends on you, every small decision climbs the stairs. When your
+              team has clear, reliable ways of working, the whole business breathes.
+            </p>
+          </div>
+
+          <div class="w1-diptych">
+            <figure class="w1-scene">
+              <div class="w1-scene-frame">
+                <img
+                  src="/explore/miniature-floor-ops.jpg"
+                  alt="Indian warehouse and dispatch staff packing and checking orders independently"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </div>
+              <figcaption class="w1-scene-cap">
+                <div class="w1-scene-kicker">Downstairs on the floor</div>
+                <h3 class="w1-scene-title">Your team moves without waiting for your nod</h3>
+                <p class="w1-scene-copy">
+                  Orders are checked, packed, and dispatched using shared routines everyone on the
+                  floor can follow with confidence.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="w1-scene">
+              <div class="w1-scene-frame">
+                <img
+                  src="/explore/miniature-owner-office.jpg"
+                  alt="Business owner in a calm glass-walled upstairs office overlooking the smooth warehouse floor below"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </div>
+              <figcaption class="w1-scene-cap">
+                <div class="w1-scene-kicker">Upstairs in your room</div>
+                <h3 class="w1-scene-title">Uninterrupted space to grow the business</h3>
+                <p class="w1-scene-copy">
+                  Time to meet key suppliers, review margins, and plan the next quarter while the
+                  day runs steadily on the other side of the glass.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. What keeps landing back on your desk */}
+      <section class="w1-desk" aria-labelledby="w1-desk-heading">
+        <div class="w1-wrap">
+          <div class="w1-desk-grid">
+            <div>
+              <h2 id="w1-desk-heading" class="w1-h2 w1-h2--light w1-desk-h2">
+                What keeps landing <span>back on your desk?</span>
+              </h2>
+              <p class="w1-lead w1-lead--light">
+                Most growing businesses do not have a people problem. They have simply outgrown
+                informal habits that worked when the team was half the size.
+              </p>
+            </div>
+
+            <ol class="w1-desk-list">
+              {
+                deskFriction.map((item) => (
+                  <li class="w1-desk-row">
+                    <span class="w1-desk-num">{item.num}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Inside Real Operations (Borderless floating WebP architectural cutaways, no tabs) */}
+      <World1Operations />
+
+      {/* 4. Growth Without Complexity — Long-Term Partnership (Borderless floating WebP expansion cutaway) */}
+      <section id="how-we-work" class="w1-partner scroll-mt-16" aria-labelledby="w1-partner-heading">
+        <div class="w1-wrap">
+          <h2 id="w1-partner-heading" class="w1-h2">
+            A long-term technology partner as your business expands.
+          </h2>
+          <p class="w1-lead">
+            Whether you are adding a second shift, a new product line, or another unit next door,
+            we stay alongside you so growth feels calmer instead of heavier.
+          </p>
+
+          <div class="w1-partner-grid">
+            <div class="w1-expansion-frame">
+              <img
+                src="/explore/world-1/expansion-cutaway.webp"
+                alt="Architectural cutaway of an expanding Indian manufacturing facility connected by a skybridge to a bright new office building"
+                width="1344"
+                height="756"
+                loading="eager"
+                decoding="sync"
+              />
+            </div>
+
+            <ol class="w1-steps">
+              {
+                partnershipSteps.map((step) => (
+                  <li class="w1-step">
+                    <span class="w1-step-num">{step.num}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Closing Invitation */}
+      <section id="contact" class="w1-close scroll-mt-16" aria-labelledby="w1-contact-heading">
+        <div class="w1-wrap">
+          <div class="w1-close-grid">
+            <div>
+              <h2 id="w1-contact-heading" class="w1-h2 w1-h2--light">
+                Tell us what still waits on you.
+              </h2>
+              <p class="w1-lead w1-lead--light">
+                Send a short note on WhatsApp or email about what your business does and the one
+                daily routine you would like off your desk. You will hear directly from the people
+                who do the work.
+              </p>
+            </div>
+
+            <div class="w1-close-actions">
+              {
+                whatsappHref ? (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w1-btn-lime"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                ) : null
+              }
+              {
+                emailHref && contactConfig.email ? (
+                  <a href={emailHref} class="w1-btn-outline">
+                    Email {contactConfig.email}
+                  </a>
+                ) : null
+              }
+              <div class="w1-close-meta">
+                WhatsApp {contactConfig.whatsappDisplay} · {contactConfig.location}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w1-footer">
+      <div class="w1-wrap w1-footer-row">
+        <div>
+          <BrandLogo class="text-[1.25rem] text-[#F5F7FC]" />
+          <p class="mt-1.5 text-[13px] text-[#F5F7FC]/65">
+            Long-term technology partner for growing Indian businesses · {contactConfig.location}
+          </p>
+        </div>
+        <div class="w1-footer-links">
+          <a href="#the-shift">The shift</a>
+          <a href="#operations">How we help</a>
+          <a href="#how-we-work">Partnership</a>
+          <a href={emailHref}>{contactConfig.email}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

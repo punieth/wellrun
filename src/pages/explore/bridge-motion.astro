@@ -1,0 +1,35 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import BridgeHeader from '@components/explore/bridge/BridgeHeader.astro';
+import LivingMiniatureStage from '@components/explore/bridge/LivingMiniatureStage';
+import { getWhatsAppLink } from '@/config/contact';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const ctaHref = whatsappHref ?? '/#contact';
+const ctaExternal = Boolean(whatsappHref);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>wellrun | Living Miniature Motion R&amp;D (/explore/bridge-motion)</title>
+  </head>
+  <body class="bg-[#F2F2EA] text-[#17212D]">
+    <BridgeHeader />
+    <main id="main-content">
+      <LivingMiniatureStage
+        client:load
+        initialStudy="combined"
+        initialZoom="hero"
+        ctaHref={ctaHref}
+        ctaExternal={ctaExternal}
+      />
+    </main>
+  </body>
+</html>

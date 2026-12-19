@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import PartnerHeader from '@components/explore/partner/PartnerHeader.astro';
+import PartnerHero from '@components/explore/partner/PartnerHero.astro';
+import HardwareCounterDemo from '@components/explore/partner/HardwareCounterDemo';
+import PartnerMessageExamples from '@components/explore/partner/PartnerMessageExamples';
+import PartnerHowWeWork from '@components/explore/partner/PartnerHowWeWork.astro';
+import PartnerClosing from '@components/explore/partner/PartnerClosing.astro';
+
+const title = 'wellrun | Spend less time running your business. Spend more time growing it.';
+const description =
+  'Your technology partner for simpler operations, more productive teams and better business decisions.';
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-dvh bg-[#F2F2EA] text-[#17212D] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-[#C9F36A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#17212D]"
+    >
+      Skip to main content
+    </a>
+
+    <PartnerHeader />
+
+    <main id="main-content">
+      <PartnerHero />
+      <HardwareCounterDemo client:load />
+      <PartnerMessageExamples client:load />
+      <PartnerHowWeWork />
+      <PartnerClosing />
+    </main>
+  </body>
+</html>

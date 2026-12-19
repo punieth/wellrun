@@ -1,0 +1,233 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import '@components/explore/world2/world2.css';
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import PartnerHero from '@components/explore/partner/PartnerHero.astro';
+import World2Header from '@components/explore/world2/World2Header.astro';
+import World2Street from '@components/explore/world2/World2Street';
+import World2Evolution from '@components/explore/world2/World2Evolution';
+import { contactConfig, getEmailLink, getWhatsAppLink } from '@/config/contact';
+
+const title = 'wellrun | Spend less time running your business. Spend more time growing it.';
+const description =
+  'Your technology partner for simpler operations, more productive teams and better business decisions.';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const emailHref = getEmailLink({ subject: 'Conversation about my business' });
+
+const deskProblems = [
+  {
+    lead: 'Your team keeps coming to you',
+    accent: 'for answers.',
+    note: 'Rates, exceptions, and past promises still live in your head instead of somewhere staff can trust.',
+  },
+  {
+    lead: 'The same work gets',
+    accent: 'entered twice.',
+    note: 'Details arrive on a message or slip, get written into a book, and get typed again for billing or dispatch.',
+  },
+  {
+    lead: 'You hear about problems',
+    accent: 'too late.',
+    note: 'A delayed delivery, missing stock, or unhappy customer reaches you only after it escalates.',
+  },
+  {
+    lead: 'You pay for software your team',
+    accent: 'barely uses.',
+    note: 'Tools were bought with good intentions, but they never fit how your people work on a busy afternoon.',
+  },
+  {
+    lead: 'Simple decisions take hours',
+    accent: 'of collecting numbers.',
+    note: 'To check margins, pending payments, or branch stock, you have to ask three people and wait until evening.',
+  },
+  {
+    lead: 'As your business grows,',
+    accent: 'so does your workload.',
+    note: 'Every new hire, product line, or branch adds more coordination to your day instead of freeing you up.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-dvh bg-[#F2F2EA] text-[#17212D] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-[#C9F36A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#17212D]"
+    >
+      Skip to main content
+    </a>
+
+    <World2Header />
+
+    <main id="main-content">
+      {/* Exact unchanged approved hero */}
+      <PartnerHero />
+
+      {/* 1. Downstairs & Upstairs — Natural, owner-respectful storytelling */}
+      <section id="inside" class="w2-inside scroll-mt-16" aria-labelledby="w2-inside-heading">
+        <div class="w2-wrap">
+          <div class="w2-inside-head">
+            <h2 id="w2-inside-heading" class="w2-h2">
+              Imagine what you could do with fewer interruptions.
+            </h2>
+            <p class="w2-lead">
+              Your team knows what needs to happen next. Customers get answers faster. And you have
+              more time to work on the things that move your business forward.
+            </p>
+          </div>
+
+          <div class="w2-diptych">
+            <figure class="w2-scene">
+              <div class="w2-scene-frame">
+                <img
+                  src="/explore/miniature-floor-ops.jpg"
+                  alt="Staff downstairs checking and preparing orders independently"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </div>
+              <figcaption class="w2-scene-cap">
+                <span class="w2-scene-label">Downstairs with your team</span>
+                <h3 class="w2-scene-title">Everyone knows what happens next</h3>
+                <p class="w2-scene-copy">
+                  Orders, customer enquiries, and handovers follow clear routines your staff can
+                  rely on, so everyday questions stop queuing up at your door.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="w2-scene w2-scene--upstairs">
+              <div class="w2-scene-frame">
+                <img
+                  src="/explore/miniature-owner-office.jpg"
+                  alt="Business owner upstairs having an uninterrupted meeting overlooking the floor"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </div>
+              <figcaption class="w2-scene-cap">
+                <span class="w2-scene-label">Upstairs with your attention</span>
+                <h3 class="w2-scene-title">Space for the decisions only you can make</h3>
+                <p class="w2-scene-copy">
+                  Meet key suppliers, plan the next season, or sit with a customer without a phone
+                  call pulling you back into routine follow-ups every ten minutes.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Business Problems — High-contrast conversational typographic rhythm */}
+      <section class="w2-problems" aria-labelledby="w2-problems-heading">
+        <div class="w2-wrap">
+          <div class="w2-prob-grid">
+            <div>
+              <h2 id="w2-problems-heading" class="w2-h2 w2-h2--light w2-prob-h2">
+                What keeps landing <span>back on your desk?</span>
+              </h2>
+              <p class="w2-lead w2-lead--light">
+                Growing businesses rarely struggle from a lack of effort. They outgrow the informal
+                habits that worked when the team was smaller.
+              </p>
+            </div>
+
+            <ul class="w2-prob-list">
+              {
+                deskProblems.map((item) => (
+                  <li class="w2-prob-item">
+                    <p class="w2-prob-line">
+                      {item.lead} <em>{item.accent}</em>
+                    </p>
+                    <p class="w2-prob-note">{item.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Capabilities — Living Indian Commercial Street */}
+      <World2Street client:visible />
+
+      {/* 4. Long-Term Partnership — Pixel-Locked Evolving Corner Business */}
+      <World2Evolution client:visible />
+
+      {/* 5. Closing Invitation */}
+      <section id="contact" class="w2-close scroll-mt-16" aria-labelledby="w2-contact-heading">
+        <div class="w2-wrap">
+          <div class="w2-close-grid">
+            <div>
+              <h2 id="w2-contact-heading" class="w2-h2 w2-h2--light">
+                Let's talk about your business.
+              </h2>
+              <p class="w2-lead w2-lead--light">
+                Tell us what's slowing you down or what you'd like to improve. We'll explore what we
+                can do together.
+              </p>
+            </div>
+
+            <div class="w2-close-actions">
+              {
+                whatsappHref ? (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w2-btn-lime"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                ) : null
+              }
+              {
+                emailHref && contactConfig.email ? (
+                  <a href={emailHref} class="w2-btn-outline">
+                    Email {contactConfig.email}
+                  </a>
+                ) : null
+              }
+              <div class="w2-close-meta">
+                WhatsApp {contactConfig.whatsappDisplay} · {contactConfig.location}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w2-footer">
+      <div class="w2-wrap w2-footer-row">
+        <div>
+          <BrandLogo class="text-[1.25rem] text-[#F5F7FC]" />
+          <p class="mt-1.5 text-[13px] text-[#F5F7FC]/65">
+            Long-term technology partner for growing Indian businesses · {contactConfig.location}
+          </p>
+        </div>
+        <div class="w2-footer-links">
+          <a href="#inside">Inside the business</a>
+          <a href="#capabilities">What we do</a>
+          <a href="#partnership">Partnership</a>
+          <a href={emailHref}>{contactConfig.email}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

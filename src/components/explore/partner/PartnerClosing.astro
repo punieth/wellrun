@@ -1,0 +1,88 @@
+---
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import {
+  contactConfig,
+  getEmailLink,
+  getWhatsAppLink,
+} from '@/config/contact';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const emailHref = getEmailLink({ subject: 'Conversation about my business' });
+---
+
+<section id="contact" class="scroll-mt-16 bg-[#174BE8] py-16 text-[#F5F7FC] sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-7">
+        <h2
+          class="text-[1.95rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#F5F7FC] sm:text-[2.5rem] lg:text-[2.85rem]"
+          style="font-family: var(--font-display);"
+        >
+          What keeps coming back to you?
+        </h2>
+        <p class="mt-4 max-w-[52ch] text-[16px] leading-[1.68] text-[#F5F7FC]/92">
+          Send a short note on WhatsApp or email about what your business does and the one routine
+          you would like off your desk. You will hear directly from the people who do the work.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 lg:justify-self-end">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-stretch">
+          {
+            whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[7px] bg-[#C9F36A] px-7 py-3 text-[15.5px] font-semibold text-[#17212D] transition-[background-color,transform] duration-150 hover:bg-[#B8E74F] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9F36A]"
+              >
+                Message on WhatsApp
+              </a>
+            ) : null
+          }
+
+          {
+            emailHref && contactConfig.email ? (
+              <a
+                href={emailHref}
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[7px] border border-[#F5F7FC]/45 px-7 py-3 text-[15.5px] font-semibold text-[#F5F7FC] transition-[border-color,background-color,transform] duration-150 hover:border-[#F5F7FC] hover:bg-[#F5F7FC]/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9F36A]"
+              >
+                Email {contactConfig.email}
+              </a>
+            ) : null
+          }
+        </div>
+
+        <p class="mt-4 text-[13.5px] text-[#F5F7FC]/80 lg:text-right">
+          {contactConfig.whatsappDisplay ? `WhatsApp ${contactConfig.whatsappDisplay}` : ''}
+          {contactConfig.whatsappDisplay && contactConfig.location ? ' · ' : ''}
+          {contactConfig.location}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[#F5F7FC]/10 bg-[#17212D] py-10 text-[#F5F7FC]">
+  <div class="mx-auto flex w-full max-w-[1360px] flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+    <div>
+      <a href="#top" class="inline-flex items-center text-[#F5F7FC]" aria-label="Back to top">
+        <BrandLogo class="text-[1.35rem]" />
+      </a>
+      <p class="mt-1.5 text-[13px] text-[#F5F7FC]/65">
+        Long-term technology partner for growing Indian businesses. {contactConfig.location}.
+      </p>
+    </div>
+
+    <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[#F5F7FC]/78">
+      <a href="#how-we-help" class="hover:text-[#C9F36A]">How we help</a>
+      <a href="#see-it-work" class="hover:text-[#C9F36A]">See it work</a>
+      <a href="#how-we-work" class="hover:text-[#C9F36A]">How we work</a>
+      {
+        emailHref && contactConfig.email ? (
+          <a href={emailHref} class="hover:text-[#C9F36A]">{contactConfig.email}</a>
+        ) : null
+      }
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,326 @@
+/* Direction A: Living Floorplan: mapped strictly to Wellrun DESIGN.md tokens */
+.lf-root {
+  margin-top: 2rem;
+}
+
+.lf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lf-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(23, 33, 45, 0.16);
+  background: #ffffff;
+}
+
+.lf-mode-btn {
+  cursor: pointer;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  padding: 9px 16px;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4a5568;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lf-mode-btn:hover {
+  color: #17212d;
+}
+
+.lf-mode-btn[data-active] {
+  background: #17212d;
+  color: #f5f7fc;
+}
+
+.lf-mode-btn--wellrun[data-active] {
+  background: #174be8;
+  color: #f5f7fc;
+}
+
+.lf-hint {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4a5568;
+}
+
+.lf-stage {
+  position: relative;
+  margin-top: 1.5rem;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 33, 45, 0.12);
+  background: #f2f2ea;
+}
+
+.lf-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lf-stage[data-mode='today'] .lf-img {
+  filter: saturate(0.84) contrast(0.98);
+}
+
+.lf-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lf-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(23, 33, 45, 0.22);
+  background: rgba(255, 255, 255, 0.96);
+  color: #17212d;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -10px rgba(23, 33, 45, 0.35);
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lf-pin:hover {
+  border-color: #174be8;
+  transform: translate(-50%, -50%) translateY(-1px);
+}
+
+.lf-pin[data-active] {
+  background: #17212d;
+  border-color: #17212d;
+  color: #f5f7fc;
+  z-index: 2;
+}
+
+.lf-pin[data-active][data-mode='with'] .lf-pin-num {
+  background: #c9f36a;
+  color: #17212d;
+}
+
+.lf-pin[data-active][data-mode='today'] .lf-pin-num {
+  background: #f59e0b;
+  color: #17212d;
+}
+
+.lf-pin-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #eef2fa;
+  color: #174be8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-pin-label {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .lf-pin {
+    padding: 4px;
+    gap: 0;
+  }
+
+  .lf-pin-label {
+    display: none;
+  }
+
+  .lf-mode-switch {
+    width: 100%;
+  }
+
+  .lf-mode-btn {
+    flex: 1;
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+}
+
+.lf-room-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(23, 33, 45, 0.14);
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .lf-room-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lf-strip-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 13px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  color: #4a5568;
+  transition:
+    color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lf-strip-btn:hover {
+  color: #17212d;
+}
+
+.lf-strip-btn[data-active] {
+  border-bottom-color: #174be8;
+  color: #17212d;
+}
+
+.lf-strip-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #174be8;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-strip-name {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.lf-detail {
+  padding-top: 1.5rem;
+}
+
+.lf-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+}
+
+.lf-detail-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #174be8;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-detail-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #17212d;
+}
+
+.lf-detail-state {
+  font-size: 13px;
+  font-weight: 600;
+  color: #174be8;
+}
+
+.lf-detail-state[data-mode='today'] {
+  color: #9a3412;
+}
+
+.lf-detail-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(23, 33, 45, 0.12);
+}
+
+@media (min-width: 900px) {
+  .lf-detail-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .lf-detail-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.lf-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17212d;
+}
+
+.lf-col-label svg {
+  color: #174be8;
+}
+
+.lf-col-label--warn {
+  color: #9a3412;
+}
+
+.lf-col-body {
+  margin: 0.5rem 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4a5568;
+}
+
+.lf-switch-nudge {
+  grid-column: 1 / -1;
+  padding-top: 0.25rem;
+}
+
+.lf-nudge-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #174be8;
+}
+
+.lf-nudge-btn:hover {
+  color: #1038b5;
+}

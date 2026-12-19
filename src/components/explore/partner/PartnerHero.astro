@@ -1,0 +1,449 @@
+---
+import { getWhatsAppLink } from '@/config/contact';
+
+const whatsappHref = getWhatsAppLink('Hi, I would like to talk about my business.');
+const ctaHref = whatsappHref ?? '#contact';
+const ctaExternal = Boolean(whatsappHref);
+---
+
+<section id="top" class="partner-hero" aria-label="Introduction">
+  <!-- Background split plane: electric blue sky above, warm architectural paper below -->
+  <div class="partner-bg" aria-hidden="true">
+    <div class="partner-bg-sky"></div>
+    <div class="partner-bg-ground"></div>
+  </div>
+
+  <div class="partner-inner">
+    <div class="partner-copy">
+      <h1 class="partner-headline">
+        <span class="partner-line">Spend less time</span>
+        <span class="partner-line">running your business.</span>
+        <span class="partner-line">
+          Spend more time <span class="partner-accent">growing it.</span>
+        </span>
+      </h1>
+
+      <p class="partner-subcopy">
+        Your technology partner for simpler operations, more productive teams and better
+        business&nbsp;decisions.
+      </p>
+
+      <div class="partner-cta-wrap">
+        <a
+          href={ctaHref}
+          target={ctaExternal ? '_blank' : undefined}
+          rel={ctaExternal ? 'noopener noreferrer' : undefined}
+          class="partner-cta"
+        >
+          Talk about your business
+        </a>
+      </div>
+    </div>
+
+    <div class="partner-stage" aria-label="Architectural miniature of a connected Indian business">
+      <div class="partner-figure">
+        <img
+          src="/explore/bridge/building-shadow.webp"
+          width="1319"
+          height="733"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          class="partner-shadow"
+        />
+
+        <img
+          src="/explore/bridge/building-cutout.webp"
+          width="1319"
+          height="733"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          alt="Isometric architectural miniature of an Indian business showing its front reception counter, staff workstations, stock racks, dispatch bay with mini-truck and auto-rickshaw, and upstairs owner's room."
+          class="partner-building"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner-hero {
+    position: relative;
+    overflow-x: clip;
+    background-color: #F2F2EA;
+    --horizon-y: 488px;
+    --shadow-clip-top: 56%;
+  }
+
+  .partner-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .partner-bg-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--horizon-y);
+    background-color: #174BE8;
+  }
+
+  .partner-bg-ground {
+    position: absolute;
+    top: var(--horizon-y);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #F2F2EA;
+  }
+
+  .partner-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 56px 48px 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .partner-copy {
+    position: relative;
+    z-index: 3;
+    max-width: 680px;
+    padding-top: 8px;
+    animation: partnerFadeUp 480ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .partner-headline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.45rem, 3.25vw, 3.35rem);
+    line-height: 1.11;
+    letter-spacing: -0.018em;
+    word-spacing: 0.015em;
+    color: #F5F7FC;
+  }
+
+  .partner-line {
+    display: block;
+  }
+
+  .partner-accent {
+    color: #C9F36A;
+    white-space: nowrap;
+  }
+
+  .partner-subcopy {
+    margin-top: 20px;
+    max-width: 38ch;
+    font-family: var(--font-sans);
+    font-size: clamp(0.98rem, 1.08vw, 1.07rem);
+    line-height: 1.62;
+    color: rgba(245, 247, 252, 0.91);
+    text-wrap: pretty;
+  }
+
+  .partner-cta-wrap {
+    margin-top: 28px;
+  }
+
+  .partner-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 26px;
+    border-radius: 7px;
+    background-color: #C9F36A;
+    color: #17212D;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .partner-cta:hover {
+    background-color: #B8E74F;
+  }
+
+  .partner-cta:active {
+    transform: scale(0.98);
+  }
+
+  .partner-cta:focus-visible {
+    outline: 2px solid #C9F36A;
+    outline-offset: 3px;
+  }
+
+  .partner-stage {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .partner-figure {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1319 / 733;
+  }
+
+  .partner-shadow,
+  .partner-building {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .partner-shadow {
+    mix-blend-mode: multiply;
+    opacity: 0.96;
+    clip-path: inset(var(--shadow-clip-top) 0 0 0);
+  }
+
+  .partner-building {
+    z-index: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .partner-hero {
+      --horizon-y: clamp(448px, 54vh, 520px);
+      --shadow-clip-top: 58%;
+    }
+
+    .partner-inner {
+      padding: clamp(50px, 6.2vh, 74px) 48px clamp(56px, 6.5vh, 88px);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .partner-copy {
+      grid-area: 1 / 1;
+      align-self: start;
+      max-width: 680px;
+      padding-top: clamp(4px, 1.2vh, 16px);
+    }
+
+    .partner-stage {
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: start;
+      width: clamp(660px, 63vw, 950px);
+      margin-top: calc(var(--horizon-y) - clamp(50px, 6.2vh, 74px) - (clamp(660px, 63vw, 950px) * 0.5557 * 0.59));
+      margin-right: clamp(-32px, -1.8vw, 0px);
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .partner-hero {
+      --horizon-y: 432px;
+      --shadow-clip-top: 59%;
+    }
+
+    .partner-inner {
+      padding: 44px 36px 68px;
+    }
+
+    .partner-copy {
+      max-width: 555px;
+      padding-top: 2px;
+    }
+
+    .partner-headline {
+      font-size: clamp(2.15rem, 3.2vw, 2.6rem);
+    }
+
+    .partner-subcopy {
+      max-width: 34ch;
+    }
+
+    .partner-stage {
+      width: clamp(595px, 60vw, 725px);
+      margin-top: calc(var(--horizon-y) - 44px - (clamp(595px, 60vw, 725px) * 0.5557 * 0.59));
+      margin-right: -18px;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .partner-hero {
+      --horizon-y: 525px;
+      --shadow-clip-top: 59%;
+    }
+
+    .partner-inner {
+      max-width: 1480px;
+      padding: 72px 56px 88px;
+    }
+
+    .partner-copy {
+      max-width: 750px;
+    }
+
+    .partner-headline {
+      font-size: 3.55rem;
+    }
+
+    .partner-stage {
+      width: 1010px;
+      margin-top: calc(var(--horizon-y) - 72px - (1010px * 0.5557 * 0.59));
+      margin-right: -32px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .partner-hero {
+      --horizon-y: 525px;
+      --shadow-clip-top: 50%;
+    }
+
+    .partner-inner {
+      padding: 44px 36px 56px;
+    }
+
+    .partner-copy {
+      max-width: 660px;
+      padding-top: 0;
+    }
+
+    .partner-headline {
+      font-size: 2.85rem;
+    }
+
+    .partner-subcopy {
+      max-width: 42ch;
+    }
+
+    .partner-stage {
+      width: min(100%, 730px);
+      margin: 34px auto 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .partner-hero {
+      --horizon-y: 505px;
+      --shadow-clip-top: 49%;
+    }
+
+    .partner-inner {
+      padding: 28px 20px 36px;
+    }
+
+    .partner-copy {
+      max-width: 100%;
+      padding-top: 0;
+    }
+
+    .partner-headline {
+      font-size: clamp(1.9rem, 8.4vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.018em;
+      word-spacing: 0.01em;
+    }
+
+    .partner-subcopy {
+      margin-top: 15px;
+      font-size: clamp(0.95rem, 3.9vw, 1.04rem);
+      line-height: 1.56;
+      max-width: 34ch;
+    }
+
+    .partner-cta-wrap {
+      margin-top: 22px;
+    }
+
+    .partner-cta {
+      width: 100%;
+      min-height: 50px;
+      font-size: 15.5px;
+    }
+
+    .partner-stage {
+      width: calc(100% + 28px);
+      margin-left: -14px;
+      margin-right: -14px;
+      margin-top: 30px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .partner-inner {
+      padding: 24px 16px 32px;
+    }
+
+    .partner-headline {
+      font-size: 1.68rem;
+    }
+
+    .partner-subcopy {
+      font-size: 0.9rem;
+    }
+
+    .partner-cta {
+      min-height: 46px;
+      font-size: 14.5px;
+    }
+  }
+
+  @keyframes partnerFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-copy {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function syncPartnerHorizon() {
+    const hero = document.querySelector<HTMLElement>('.partner-hero');
+    const figure = document.querySelector<HTMLElement>('.partner-figure');
+    if (!hero || !figure) return;
+
+    const heroRect = hero.getBoundingClientRect();
+    const figRect = figure.getBoundingClientRect();
+    const isDesktop = window.innerWidth >= 1024;
+
+    if (!isDesktop) {
+      const ratio = 0.49;
+      const horizonPx = Math.round(figRect.top - heroRect.top + figRect.height * ratio);
+      hero.style.setProperty('--horizon-y', `${horizonPx}px`);
+      hero.style.setProperty('--shadow-clip-top', `${(ratio * 100).toFixed(2)}%`);
+    } else {
+      hero.style.removeProperty('--horizon-y');
+      const sky = hero.querySelector<HTMLElement>('.partner-bg-sky');
+      if (!sky) return;
+      const skyH = sky.getBoundingClientRect().height;
+      const figTopRel = figRect.top - heroRect.top;
+      const clipRatio = Math.max(0, Math.min(1, (skyH - figTopRel) / figRect.height));
+      hero.style.setProperty('--shadow-clip-top', `${(clipRatio * 100).toFixed(2)}%`);
+    }
+  }
+
+  syncPartnerHorizon();
+  window.addEventListener('resize', syncPartnerHorizon, { passive: true });
+  window.addEventListener('load', syncPartnerHorizon, { once: true });
+</script>

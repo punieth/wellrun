@@ -1,0 +1,60 @@
+---
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import PartnerMobileNav, { type PartnerNavItem } from './PartnerMobileNav';
+
+const navItems: PartnerNavItem[] = [
+  { label: 'How we help', href: '#how-we-help' },
+  { label: 'See it work', href: '#see-it-work' },
+  { label: 'How we work', href: '#how-we-work' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="partner-header sticky top-0 z-30 border-b border-[#F5F7FC]/12 bg-[#174BE8]">
+  <div class="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px] lg:px-12">
+    <a
+      href="#top"
+      class="inline-flex items-center text-[#F5F7FC] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9F36A]"
+      aria-label="wellrun home"
+    >
+      <BrandLogo class="text-[1.45rem] sm:text-[1.55rem]" />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex md:items-center md:gap-9">
+      <ul class="flex items-center gap-8">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[14.5px] font-medium text-[#F5F7FC]/88 transition-colors duration-150 hover:text-[#F5F7FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9F36A]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="#contact"
+        class="inline-flex min-h-[40px] items-center justify-center rounded-[7px] bg-[#C9F36A] px-5 py-2 text-[14.5px] font-semibold text-[#17212D] transition-[background-color,transform] duration-150 hover:bg-[#B8E74F] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9F36A]"
+      >
+        Let&rsquo;s talk
+      </a>
+    </nav>
+
+    <PartnerMobileNav
+      client:load
+      items={navItems}
+      ctaLabel="Let's talk"
+      ctaHref="#contact"
+    />
+  </div>
+</header>
+
+<style>
+  .partner-header {
+    background-color: #174BE8;
+    border-bottom: 1px solid rgba(245, 247, 252, 0.14);
+  }
+</style>

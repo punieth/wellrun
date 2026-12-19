@@ -1,0 +1,82 @@
+---
+const deskPairs = [
+  {
+    num: '01',
+    question: '"Did anyone follow up on that quote?"',
+    where: 'Enquiries & quotes',
+    fix: 'Every WhatsApp and counter enquiry is logged once, assigned to a person, and nudged automatically if no quote goes out within two hours.',
+  },
+  {
+    num: '02',
+    question: '"How much stock is actually left?"',
+    where: 'Godown & dispatch',
+    fix: 'Inward stock and dispatches update one shared count, so your counter team answers customers in seconds instead of chasing the warehouse.',
+  },
+  {
+    num: '03',
+    question: '"Did that overdue payment come in?"',
+    where: 'Billing & collections',
+    fix: 'Polite payment reminders go out on schedule with the invoice copy and UPI or NEFT details. Only genuinely stuck dues reach your desk.',
+  },
+  {
+    num: '04',
+    question: '"Why am I still reconciling numbers at 9 PM?"',
+    where: 'Owner visibility',
+    fix: 'Sales, collections, pending dispatches, and low-stock items land in one short evening brief, so you see the whole day in 30 seconds.',
+  },
+];
+---
+
+<section id="how-we-help" class="scroll-mt-16 bg-[#F2F2EA] pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pb-24">
+  <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <p class="font-mono text-[12px] font-semibold tracking-[0.08em] text-[#174BE8] uppercase">
+          What keeps landing on your desk
+        </p>
+        <h2
+          class="mt-2.5 text-[1.75rem] font-extrabold leading-[1.13] tracking-[-0.02em] text-[#17212D] sm:text-[2.25rem] lg:text-[2.5rem]"
+          style="font-family: var(--font-display);"
+        >
+          Your team is busy, yet every loose end still comes back to you.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="text-[15.5px] leading-[1.65] text-[#4A5568]">
+          Most growing businesses do not need another complicated software suite. They need small,
+          dependable routines so everyday work finishes without your constant chasing.
+        </p>
+      </div>
+    </div>
+
+    <!-- Editorial paired ledger: owner's question on the left, practical fix on the right -->
+    <ol class="mt-10 border-t border-[#17212D]/15 sm:mt-12">
+      {
+        deskPairs.map((item) => (
+          <li class="grid gap-3 border-b border-[#17212D]/15 py-6 sm:py-7 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+            <div class="flex items-baseline gap-3.5 lg:col-span-5">
+              <span class="font-mono text-[12px] font-bold text-[#174BE8]">{item.num}</span>
+              <div>
+                <p
+                  class="text-[1.12rem] font-bold leading-[1.3] tracking-[-0.012em] text-[#17212D] sm:text-[1.24rem]"
+                  style="font-family: var(--font-display);"
+                >
+                  {item.question}
+                </p>
+                <span class="mt-1 inline-block text-[12px] font-medium tracking-[0.02em] text-[#5B6678]">
+                  {item.where}
+                </span>
+              </div>
+            </div>
+
+            <div class="pl-7 lg:col-span-6 lg:col-start-7 lg:pl-0">
+              <p class="text-[15px] leading-[1.64] text-[#2D3748] sm:text-[15.5px]">
+                {item.fix}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

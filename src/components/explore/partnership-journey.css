@@ -1,0 +1,131 @@
+/* Phase 4: Dark Ink Partnership Journey Stage (non-dashboard architectural arc) */
+.pj-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 247, 252, 0.14);
+  background: #121a24;
+}
+
+.pj-stage .ss-stage {
+  --ss-accent: #c9f36a;
+  --ss-text-strong: #f5f7fc;
+  --ss-text: rgba(245, 247, 252, 0.78);
+  --ss-line: rgba(245, 247, 252, 0.14);
+  --ss-canvas: #121a24;
+  --ss-surface: #17212d;
+  --ss-font: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #121a24;
+}
+
+.pj-canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  gap: 14px;
+}
+
+.pj-diagram {
+  width: 100%;
+  border-radius: 4px;
+  background: rgba(245, 247, 252, 0.03);
+  border: 1px solid rgba(245, 247, 252, 0.08);
+  padding: 8px 6px;
+}
+
+.pj-svg {
+  display: block;
+  width: 100%;
+  height: 92px;
+}
+
+.pj-line-progress {
+  transition: all 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pj-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pj-phase {
+  border-top: 2px solid rgba(245, 247, 252, 0.16);
+  padding-top: 10px;
+  transition: border-color 240ms ease, opacity 240ms ease;
+  opacity: 0.58;
+}
+
+.pj-phase[data-reached] {
+  opacity: 0.88;
+  border-top-color: rgba(23, 75, 232, 0.9);
+}
+
+.pj-phase[data-active] {
+  opacity: 1;
+  border-top-color: #c9f36a;
+}
+
+.pj-tag {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(245, 247, 252, 0.62);
+}
+
+.pj-phase[data-active] .pj-tag {
+  color: #c9f36a;
+}
+
+.pj-title {
+  display: block;
+  margin-top: 4px;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5f7fc;
+  line-height: 1.25;
+}
+
+.pj-detail {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: rgba(245, 247, 252, 0.72);
+}
+
+/* Compact stack on narrow mobile viewports */
+@media (max-width: 480px) {
+  .pj-canvas {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .pj-svg {
+    height: 74px;
+  }
+
+  .pj-phases {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pj-phase {
+    border-top: 0;
+    border-left: 2px solid rgba(245, 247, 252, 0.16);
+    padding-top: 0;
+    padding-left: 10px;
+  }
+
+  .pj-phase[data-reached] {
+    border-left-color: rgba(23, 75, 232, 0.9);
+  }
+
+  .pj-phase[data-active] {
+    border-left-color: #c9f36a;
+  }
+}

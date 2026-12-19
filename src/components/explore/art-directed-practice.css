@@ -1,0 +1,244 @@
+/* Phase 6: Art-Directed Practical Possibilities (3 distinct visual grammars, zero UI card clutter) */
+.adp-list {
+  margin-top: 32px;
+  border-top: 1px solid #d8e0f0;
+}
+
+.adp-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 36px 0;
+  border-bottom: 1px solid #d8e0f0;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .adp-spread {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    padding: 52px 0;
+  }
+
+  .adp-spread--flip .adp-copy {
+    order: 2;
+  }
+
+  .adp-spread--flip .adp-visual {
+    order: 1;
+  }
+}
+
+.adp-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #17212d;
+  text-wrap: balance;
+}
+
+.adp-body {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: #4a5568;
+}
+
+.adp-visual {
+  min-width: 0;
+}
+
+/* Spread 1: Tactile paper order slip on Warm Paper */
+.adp-visual--paper {
+  background: #f2f2ea;
+  padding: 28px 20px;
+}
+
+@media (min-width: 640px) {
+  .adp-visual--paper {
+    padding: 36px 34px;
+  }
+}
+
+.adp-slip-stack {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.adp-slip {
+  background: #fffdf7;
+  border: 1px solid rgba(23, 33, 45, 0.14);
+}
+
+.adp-slip--back {
+  position: absolute;
+  inset: 0;
+  transform: translate(-8px, 8px) rotate(-1.8deg);
+  background: #f7f3e6;
+}
+
+.adp-slip--mid {
+  position: absolute;
+  inset: 0;
+  transform: translate(6px, -6px) rotate(1.4deg);
+  background: #faf7ee;
+}
+
+.adp-slip--front {
+  position: relative;
+  padding: 20px 22px;
+  box-shadow: 0 18px 34px -22px rgba(23, 33, 45, 0.28);
+}
+
+.adp-slip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #17212d;
+}
+
+.adp-slip-title {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #17212d;
+}
+
+.adp-slip-stamp {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #174be8;
+  border: 1.5px solid #174be8;
+  padding: 2px 8px;
+  transform: rotate(-2deg);
+}
+
+.adp-slip-sub {
+  margin: 10px 0 14px;
+  font-size: 13.5px;
+  color: #4a5568;
+}
+
+.adp-slip-ledger {
+  margin: 0;
+}
+
+.adp-slip-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed rgba(23, 33, 45, 0.18);
+  font-size: 13.5px;
+}
+
+.adp-slip-row dt {
+  font-weight: 700;
+  color: #17212d;
+}
+
+.adp-slip-row dd {
+  margin: 0;
+  color: #174be8;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Spread 2: Grounded realistic Phone brief on Cloud White */
+.adp-visual--cloud {
+  background: #f5f7fc;
+  padding: 28px 16px 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.adp-phone-crop {
+  height: 296px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.adp-phone {
+  box-shadow: 0 28px 46px -22px rgba(23, 33, 45, 0.35);
+}
+
+/* Spread 3: Pure Swiss editorial hairline table (zero outer box, zero cards) */
+.adp-visual--editorial {
+  padding: 4px 0;
+}
+
+.adp-table {
+  width: 100%;
+  border-top: 2px solid #17212d;
+}
+
+.adp-table-head,
+.adp-table-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #d8e0f0;
+}
+
+.adp-table-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4a5568;
+  padding: 10px 0;
+}
+
+.adp-table-task {
+  font-size: 15px;
+  font-weight: 600;
+  color: #17212d;
+}
+
+.adp-table-owner {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.adp-table-row--highlight {
+  border-bottom: 2px solid #17212d;
+}
+
+.adp-table-owner--brand {
+  color: #174be8;
+  font-weight: 800;
+}
+
+.adp-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #4a5568;
+}
+
+@media (max-width: 380px) {
+  .adp-slip-row,
+  .adp-table-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .adp-slip-row dd,
+  .adp-table-owner {
+    text-align: left;
+  }
+}

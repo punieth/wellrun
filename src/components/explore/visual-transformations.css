@@ -1,0 +1,368 @@
+/* Phase 4: Visually driven cause-and-effect transformation stories */
+.vt-list {
+  margin-top: 28px;
+  border-top: 1px solid #d8e0f0;
+}
+
+.vt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid #d8e0f0;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .vt-row {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 44px;
+    padding: 36px 0;
+  }
+
+  .vt-row[data-flip] .vt-copy {
+    order: 2;
+  }
+
+  .vt-row[data-flip] .vt-visual {
+    order: 1;
+  }
+}
+
+.vt-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #17212d;
+}
+
+.vt-summary {
+  margin: 12px 0 0;
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a5568;
+}
+
+.vt-visual {
+  min-width: 0;
+}
+
+.vt-stage-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #d8e0f0;
+  background: #f5f7fc;
+}
+
+.vt-stage .ss-stage {
+  --ss-accent: #174be8;
+  --ss-text-strong: #17212d;
+  --ss-text: #4a5568;
+  --ss-line: #d8e0f0;
+  --ss-canvas: #f5f7fc;
+  --ss-surface: #ffffff;
+  --ss-font: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f7fc;
+}
+
+/* Shared nodes */
+.vt-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 4px;
+  border: 1px solid #d8e0f0;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #17212d;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.vt-node--src {
+  border-color: #174be8;
+  box-shadow: 0 6px 16px -12px rgba(23, 75, 232, 0.35);
+}
+
+.vt-node--small {
+  min-width: 126px;
+}
+
+.vt-node--small[data-on] {
+  border-color: #174be8;
+}
+
+.vt-node--target {
+  justify-content: space-between;
+  min-width: 184px;
+}
+
+.vt-node--target[data-on] {
+  border-color: rgba(23, 75, 232, 0.45);
+}
+
+.vt-node--ink {
+  background: #17212d;
+  border-color: #17212d;
+  color: #f5f7fc;
+}
+
+.vt-node--ink .vt-ico {
+  color: #c9f36a;
+}
+
+.vt-node--ink[data-on] {
+  border-color: #17212d;
+}
+
+.vt-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #174be8;
+  background: rgba(23, 75, 232, 0.08);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.vt-ico {
+  color: #4a5568;
+  flex-shrink: 0;
+}
+
+.vt-ico-src {
+  color: #174be8;
+  flex-shrink: 0;
+}
+
+.vt-node-label {
+  flex: 1;
+}
+
+.vt-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #eef2fa;
+  color: #4a5568;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.vt-pill[data-on] {
+  background: #c9f36a;
+  color: #17212d;
+}
+
+.vt-pill--lime {
+  background: rgba(201, 243, 106, 0.2);
+  color: #c9f36a;
+}
+
+.vt-pill--lime[data-on] {
+  background: #c9f36a;
+  color: #17212d;
+}
+
+/* Desktop horizontal positions */
+.vt-pos-left {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  transform: translateY(-50%);
+}
+
+.vt-col-right {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vt-col-left {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vt-pos-right {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  width: 244px;
+}
+
+/* Decision card (Story 2) */
+.vt-decision-card {
+  border-radius: 5px;
+  border: 1px solid #d8e0f0;
+  background: #ffffff;
+  padding: 13px 15px;
+  transition: border-color 220ms ease;
+}
+
+.vt-decision-card[data-ready] {
+  border-color: #174be8;
+}
+
+.vt-decision-card--compact {
+  width: 100%;
+}
+
+.vt-dec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vt-dec-title {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #17212d;
+}
+
+.vt-dec-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #eef2fa;
+  color: #4a5568;
+}
+
+.vt-dec-badge[data-ready] {
+  background: #c9f36a;
+  color: #17212d;
+}
+
+.vt-dec-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-dec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #eef2fa;
+  font-size: 12px;
+  color: #4a5568;
+}
+
+.vt-dec-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.vt-dec-row strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #17212d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Connectors */
+.vt-line {
+  --ss-accent: #174be8;
+}
+
+.vt-line--1 {
+  transition-delay: 80ms;
+}
+
+.vt-line--2 {
+  transition-delay: 160ms;
+}
+
+/* Mobile vertical cause-and-effect flow (keeps diagram feel at 320px-390px) */
+.vt-vflow {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vt-vflow-top {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.vt-vflow-stem {
+  width: 2px;
+  height: 16px;
+  background: #cbd5e1;
+  transition: background-color 220ms ease;
+}
+
+.vt-vflow-stem[data-on] {
+  background: #174be8;
+}
+
+.vt-vflow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.vt-vflow-list .vt-node--target {
+  min-width: 0;
+  width: 100%;
+}
+
+.vt-src-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.vt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid #d8e0f0;
+  background: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #17212d;
+  transition: border-color 220ms ease;
+}
+
+.vt-chip[data-on] {
+  border-color: #174be8;
+}
+
+.vt-note {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  color: #4a5568;
+}

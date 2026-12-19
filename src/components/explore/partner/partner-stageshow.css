@@ -1,0 +1,309 @@
+/* Scoped styles for PartnerStageshow — uses Stageshow kit primitives cleanly on #17212D ground */
+
+.ps-wrap {
+  margin-top: 28px;
+}
+
+.ps-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ps-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-tab {
+  appearance: none;
+  border: 1px solid rgba(245, 247, 252, 0.2);
+  background: rgba(245, 247, 252, 0.05);
+  color: rgba(245, 247, 252, 0.84);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.ps-tab:hover {
+  background: rgba(245, 247, 252, 0.12);
+  color: #F5F7FC;
+}
+
+.ps-tab[aria-selected='true'] {
+  background: #C9F36A;
+  border-color: #C9F36A;
+  color: #17212D;
+}
+
+.ps-tab:focus-visible,
+.ps-replay:focus-visible {
+  outline: 2px solid #C9F36A;
+  outline-offset: 2px;
+}
+
+.ps-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ps-illustrative {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 252, 0.58);
+}
+
+.ps-replay {
+  appearance: none;
+  border: 1px solid rgba(245, 247, 252, 0.25);
+  background: transparent;
+  color: #F5F7FC;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ps-replay:hover {
+  background: rgba(245, 247, 252, 0.1);
+  border-color: rgba(245, 247, 252, 0.45);
+}
+
+.ps-stage-shell {
+  border-radius: 14px;
+  border: 1px solid rgba(245, 247, 252, 0.12);
+  background: linear-gradient(160deg, #1E2B3B 0%, #141E2B 100%);
+  padding: 18px;
+  overflow: hidden;
+}
+
+.ps-stage {
+  margin: 0 auto;
+}
+
+.ps-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 14px 18px;
+}
+
+.ps-scene--compact {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 10px 8px;
+}
+
+/* Phone chat header inside Stageshow Phone */
+.ps-chat-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F4F5F0;
+  color: #17212D;
+}
+
+.ps-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 12px 9px;
+  background: #174BE8;
+  color: #F5F7FC;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ps-chat-sub {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: rgba(245, 247, 252, 0.8);
+}
+
+.ps-chat-body {
+  flex: 1;
+  padding: 12px 9px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* Window panel inside Stageshow Window */
+.ps-win {
+  width: 470px;
+  max-width: 100%;
+}
+
+.ps-scene--compact .ps-win {
+  width: 336px;
+}
+
+.ps-win-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #F5F7FC;
+}
+
+.ps-win-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(245, 247, 252, 0.1);
+  padding-bottom: 10px;
+}
+
+.ps-win-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #F5F7FC;
+}
+
+.ps-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(245, 247, 252, 0.05);
+  border: 1px solid rgba(245, 247, 252, 0.08);
+  font-size: 12.5px;
+}
+
+.ps-kv-row[data-highlight='true'] {
+  background: rgba(201, 243, 106, 0.12);
+  border-color: rgba(201, 243, 106, 0.35);
+}
+
+.ps-kv-label {
+  color: rgba(245, 247, 252, 0.72);
+}
+
+.ps-kv-val {
+  font-weight: 700;
+  color: #F5F7FC;
+}
+
+.ps-kv-val--lime {
+  color: #C9F36A;
+}
+
+.ps-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #C9F36A;
+}
+
+/* Daily brief phone card */
+.ps-brief-screen {
+  height: 100%;
+  background: #101A28;
+  color: #F5F7FC;
+  padding: 36px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-brief-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ps-brief-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: #F5F7FC;
+}
+
+.ps-brief-time {
+  font-size: 11px;
+  color: #C9F36A;
+  font-weight: 600;
+}
+
+.ps-brief-card {
+  border-radius: 10px;
+  background: rgba(245, 247, 252, 0.07);
+  border: 1px solid rgba(245, 247, 252, 0.1);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ps-brief-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.ps-brief-line span:first-child {
+  color: rgba(245, 247, 252, 0.74);
+}
+
+.ps-brief-line strong {
+  color: #F5F7FC;
+  font-weight: 700;
+}
+
+.ps-brief-line strong.ps-ok {
+  color: #C9F36A;
+}
+
+.ps-caption-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(245, 247, 252, 0.8);
+}
+
+.ps-caption-outcome {
+  color: #C9F36A;
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .ps-stage-shell {
+    padding: 10px 8px;
+  }
+
+  .ps-tab {
+    font-size: 12.5px;
+    padding: 8px 11px;
+  }
+}

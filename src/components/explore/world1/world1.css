@@ -1,0 +1,553 @@
+/* Scoped styles for /explore/world-1 — Seamless Architectural Continuation below the approved Hero Bridge */
+
+.w1-wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.w1-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: #17212D;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.w1-h2--light {
+  color: #F5F7FC;
+}
+
+.w1-lead {
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.15vw, 1.07rem);
+  line-height: 1.62;
+  color: #4A5568;
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.w1-lead--light {
+  color: rgba(245, 247, 252, 0.86);
+}
+
+/* 1. The Shift — Floor vs Owner's Room (Warm Paper continuation from Hero Bridge, zero borders) */
+.w1-shift {
+  background: #F2F2EA;
+  padding: 16px 0 48px;
+}
+
+.w1-shift-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.w1-diptych {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.w1-scene {
+  margin: 0;
+}
+
+.w1-scene-frame {
+  position: relative;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.w1-scene-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.w1-scene-cap {
+  margin-top: 4px;
+}
+
+.w1-scene-kicker {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #174BE8;
+}
+
+.w1-scene-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.5vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: #17212D;
+}
+
+.w1-scene-copy {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  color: #4A5568;
+  max-width: 48ch;
+}
+
+/* 2. What Keeps Landing Back on Your Desk (Dark Ink contrast band) */
+.w1-desk {
+  background: #17212D;
+  color: #F5F7FC;
+  padding: 44px 0 48px;
+}
+
+.w1-desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.w1-desk-h2 span {
+  color: #C9F36A;
+}
+
+.w1-desk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.w1-desk-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(245, 247, 252, 0.12);
+}
+
+.w1-desk-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.w1-desk-row:last-child {
+  padding-bottom: 0;
+}
+
+.w1-desk-num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #C9F36A;
+  padding-top: 3px;
+}
+
+.w1-desk-row h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.35vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: #F5F7FC;
+}
+
+.w1-desk-row p {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(245, 247, 252, 0.78);
+}
+
+/* 3. Inside Real Operations (Warm Paper — borderless floating architectural models matching Hero) */
+.w1-ops {
+  background: #F2F2EA;
+  padding: 48px 0 32px;
+}
+
+.w1-ops-intro {
+  max-width: 62ch;
+}
+
+.w1-editorial-rows {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.w1-ed-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.w1-ed-media {
+  /* Zero border, zero box — floats directly on #F2F2EA like the hero building */
+  overflow: visible;
+}
+
+.w1-ed-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -10px 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.w1-ed-body {
+  padding-top: 4px;
+}
+
+.w1-ed-kicker {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #174BE8;
+}
+
+.w1-ed-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 1.85vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  color: #17212D;
+}
+
+.w1-ed-copy {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #4A5568;
+  max-width: 44ch;
+}
+
+.w1-ed-meta {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(23, 33, 45, 0.1);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #17212D;
+}
+
+/* 4. Growth & Long-Term Partnership (Warm Paper + borderless floating Expansion Cutaway) */
+.w1-partner {
+  background: #F2F2EA;
+  padding: 0 0 44px;
+}
+
+.w1-partner .w1-wrap {
+  padding-top: 36px;
+  border-top: 1px solid rgba(23, 33, 45, 0.1);
+}
+
+.w1-partner-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.w1-expansion-frame {
+  /* Zero border, zero box — floats directly on #F2F2EA like the hero building */
+  overflow: visible;
+}
+
+.w1-expansion-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -8px 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.w1-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.w1-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(23, 33, 45, 0.1);
+}
+
+.w1-step:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.w1-step:last-child {
+  padding-bottom: 0;
+}
+
+.w1-step-num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #174BE8;
+  padding-top: 2px;
+}
+
+.w1-step h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #17212D;
+}
+
+.w1-step p {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A5568;
+}
+
+/* 5. Electric Blue Closing Invitation & Dark Ink Footer */
+.w1-close {
+  background: #174BE8;
+  color: #F5F7FC;
+  padding: 44px 0 48px;
+}
+
+.w1-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.w1-close-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+}
+
+.w1-btn-lime {
+  display: inline-flex;
+  min-height: 48px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #C9F36A;
+  color: #17212D;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.w1-btn-lime:hover {
+  background: #B8E74F;
+}
+
+.w1-btn-outline {
+  display: inline-flex;
+  min-height: 46px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1.5px solid rgba(245, 247, 252, 0.42);
+  color: #F5F7FC;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.w1-btn-outline:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.w1-close-meta {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: rgba(245, 247, 252, 0.82);
+}
+
+.w1-footer {
+  background: #17212D;
+  color: rgba(245, 247, 252, 0.72);
+  border-top: 1px solid rgba(245, 247, 252, 0.1);
+  padding: 28px 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+.w1-footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.w1-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.w1-footer-links a {
+  color: rgba(245, 247, 252, 0.82);
+  text-decoration: none;
+}
+
+.w1-footer-links a:hover {
+  color: #C9F36A;
+}
+
+@media (min-width: 640px) {
+  .w1-wrap {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .w1-wrap {
+    padding: 0 48px;
+  }
+
+  .w1-shift {
+    padding: 24px 0 72px;
+  }
+
+  .w1-shift-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+
+  .w1-diptych {
+    margin-top: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .w1-desk {
+    padding: 68px 0 72px;
+  }
+
+  .w1-desk-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+  }
+
+  .w1-ops {
+    padding: 72px 0 40px;
+  }
+
+  .w1-editorial-rows {
+    margin-top: 32px;
+    gap: 48px;
+  }
+
+  .w1-ed-row {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    gap: 44px;
+  }
+
+  .w1-ed-row--reverse {
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  }
+
+  .w1-ed-row--reverse .w1-ed-media {
+    order: 2;
+  }
+
+  .w1-ed-row--reverse .w1-ed-body {
+    order: 1;
+  }
+
+  .w1-ed-media img,
+  .w1-expansion-frame img {
+    margin: 0;
+  }
+
+  .w1-partner {
+    padding: 0 0 68px;
+  }
+
+  .w1-partner .w1-wrap {
+    padding-top: 52px;
+  }
+
+  .w1-partner-grid {
+    margin-top: 32px;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+    gap: 48px;
+  }
+
+  .w1-close {
+    padding: 64px 0 68px;
+  }
+
+  .w1-close-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 56px;
+  }
+
+  .w1-close-actions {
+    justify-self: end;
+    width: 100%;
+  }
+
+  .w1-close-meta {
+    text-align: center;
+  }
+
+  .w1-footer-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 359px) {
+  .w1-wrap {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w1-btn-lime,
+  .w1-btn-outline {
+    transition: none;
+  }
+}

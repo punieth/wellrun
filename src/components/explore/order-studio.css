@@ -1,0 +1,522 @@
+/* Wellrun Order Studio: isolated stylesheet for /explore/order-studio */
+
+.os-shell {
+  --os-paper: #f3f0e9;
+  --os-ink: #17212d;
+  --os-ink-soft: #4a5568;
+  --os-cobalt: #174be8;
+  --os-cobalt-deep: #1038b5;
+  --os-lime: #c9f36a;
+  --os-line: rgba(23, 33, 45, 0.12);
+  background-color: var(--os-paper);
+  color: var(--os-ink);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stage container: cinema-grade 16:9 on desktop, bespoke portrait framing on mobile */
+.os-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #ebe6dc;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px -28px rgba(23, 33, 45, 0.28);
+}
+
+@media (max-width: 767px) {
+  .os-stage {
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+  }
+}
+
+.os-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: opacity;
+}
+
+.os-shot.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.os-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.os-plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Subtle architectural focus vignette for the settled upstairs moment */
+.os-upstairs-focus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 650ms cubic-bezier(0.23, 1, 0.32, 1);
+  background: radial-gradient(
+    ellipse 24% 24% at 60% 24%,
+    rgba(255, 250, 236, 0.08) 0%,
+    rgba(23, 33, 45, 0) 58%,
+    rgba(23, 33, 45, 0.22) 100%
+  );
+}
+
+.os-shot.is-settled .os-upstairs-focus {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .os-upstairs-focus {
+    background: radial-gradient(
+      ellipse 42% 20% at 46% 24%,
+      rgba(255, 250, 236, 0.08) 0%,
+      rgba(23, 33, 45, 0) 56%,
+      rgba(23, 33, 45, 0.24) 100%
+    );
+  }
+}
+
+/* =========================================================
+   DIEGETIC SCREEN 1 & 3: Counter Monitor (closeup-counter.jpg)
+   Outer container establishes inline-size; inner child uses cqi!
+   ========================================================= */
+.os-screen-counter {
+  position: absolute;
+  left: 43.3%;
+  top: 33.9%;
+  width: 23.9%;
+  height: 30.6%;
+  transform: perspective(900px) rotateY(-5.5deg) rotateX(2deg) skewX(-5.1deg) rotate(-1.5deg);
+  transform-origin: center center;
+  background: linear-gradient(155deg, #161f2c 0%, #0e1520 100%);
+  border-radius: 3px;
+  color: #f5f7fc;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.os-screen-counter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 42%);
+}
+
+.os-screen-counter-inner {
+  width: 100%;
+  height: 100%;
+  padding: 7.5cqi 8.5cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.os-counter-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(6px, 4.4cqi, 13px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 252, 0.62);
+  font-weight: 600;
+}
+
+.os-counter-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--os-lime);
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.os-counter-title {
+  font-family: var(--font-display);
+  font-size: clamp(8.5px, 8.2cqi, 24px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.os-counter-meta {
+  font-size: clamp(7px, 5.4cqi, 15.5px);
+  color: rgba(245, 247, 252, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.os-counter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5.2cqi 7cqi;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(7.5px, 6cqi, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--os-cobalt);
+  color: #ffffff;
+  transition: background-color 240ms ease, color 240ms ease, transform 180ms ease;
+}
+
+.os-counter-btn.is-confirmed {
+  background: var(--os-lime);
+  color: var(--os-ink);
+  transform: scale(0.985);
+}
+
+.os-bill-math {
+  font-size: clamp(7.5px, 6.4cqi, 18px);
+  color: rgba(245, 247, 252, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.os-bill-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid rgba(245, 247, 252, 0.18);
+  padding-top: 4.5cqi;
+}
+
+.os-bill-label {
+  font-size: clamp(6px, 4.6cqi, 13px);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(245, 247, 252, 0.65);
+  font-weight: 600;
+}
+
+.os-bill-total {
+  font-family: var(--font-display);
+  font-size: clamp(11px, 12cqi, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--os-lime);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* =========================================================
+   DIEGETIC SCREEN 2: Cobalt Rack Beam Display (closeup-rack.jpg)
+   ========================================================= */
+.os-screen-rack {
+  position: absolute;
+  left: 24.8%;
+  top: 65.2%;
+  width: 50.4%;
+  height: 12.2%;
+  background: linear-gradient(180deg, #131b26 0%, #0d131c 100%);
+  border-radius: 3px;
+  color: #f5f7fc;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.os-screen-rack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 48%);
+}
+
+.os-screen-rack-inner {
+  width: 100%;
+  height: 100%;
+  padding: 0 4.5cqi;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.os-rack-sku {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.os-rack-code {
+  font-size: clamp(5.5px, 1.9cqi, 11.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 252, 0.58);
+  font-weight: 600;
+}
+
+.os-rack-name {
+  font-family: var(--font-display);
+  font-size: clamp(7.5px, 3.1cqi, 19px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.os-rack-metrics {
+  display: flex;
+  align-items: center;
+  gap: 4.2cqi;
+  font-variant-numeric: tabular-nums;
+}
+
+.os-rack-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2cqi;
+}
+
+.os-rack-num {
+  font-family: var(--font-display);
+  font-size: clamp(11px, 5.4cqi, 36px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  transition: color 300ms ease, transform 300ms ease;
+}
+
+.os-rack-num--lime {
+  color: var(--os-lime);
+}
+
+.os-rack-num--muted {
+  color: rgba(245, 247, 252, 0.48);
+  text-decoration: line-through;
+  font-size: clamp(8px, 3.2cqi, 20px);
+  font-weight: 600;
+}
+
+.os-rack-unit {
+  font-size: clamp(5.5px, 2cqi, 12.5px);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(245, 247, 252, 0.68);
+  font-weight: 600;
+}
+
+.os-rack-unit--lime {
+  color: var(--os-lime);
+}
+
+/* Warm optical shelf light highlighting the reserved copper coils right above the beam */
+.os-rack-glow {
+  position: absolute;
+  left: 48%;
+  top: 39%;
+  width: 39%;
+  height: 25%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 243, 106, 0.22) 0%,
+    rgba(255, 224, 168, 0.14) 45%,
+    rgba(201, 243, 106, 0) 76%
+  );
+  opacity: 0;
+  transition: opacity 500ms ease;
+  mix-blend-mode: screen;
+}
+
+.os-rack-glow.is-lit {
+  opacity: 1;
+}
+
+/* =========================================================
+   DIEGETIC SCREEN 4: Customer Phone (closeup-phone.jpg)
+   Outer establishes inline-size; inner child uses cqi relative to phone!
+   ========================================================= */
+.os-screen-phone {
+  position: absolute;
+  left: 42.1%;
+  top: 19.8%;
+  width: 15.8%;
+  height: 58.2%;
+  border-radius: 14px;
+  background: linear-gradient(175deg, #161f2c 0%, #0d1420 100%);
+  color: #f5f7fc;
+  overflow: hidden;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5);
+  container-type: inline-size;
+}
+
+.os-screen-phone-inner {
+  width: 100%;
+  height: 100%;
+  padding: 20cqi 9cqi 10cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.os-phone-time-wrap {
+  text-align: center;
+}
+
+.os-phone-clock {
+  font-family: var(--font-display);
+  font-size: clamp(10px, 21cqi, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: rgba(245, 247, 252, 0.94);
+  font-variant-numeric: tabular-nums;
+}
+
+.os-phone-date {
+  margin-top: 4cqi;
+  font-size: clamp(5.5px, 6.4cqi, 12px);
+  color: rgba(245, 247, 252, 0.56);
+}
+
+.os-phone-msg {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(201, 243, 106, 0.42);
+  border-radius: 8px;
+  padding: 9cqi 9cqi;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.os-phone-msg.is-arrived {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.os-phone-sender {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(5px, 5.8cqi, 10.5px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--os-lime);
+  font-weight: 700;
+  margin-bottom: 5cqi;
+}
+
+.os-phone-body {
+  font-family: var(--font-display);
+  font-size: clamp(7px, 9.6cqi, 18.5px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.os-phone-bar {
+  width: 36%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(245, 247, 252, 0.28);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   MOBILE BESPOKE FRAMING (<= 767px)
+   ========================================================= */
+@media (max-width: 767px) {
+  .os-camera--macro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 16 / 9;
+    height: 100%;
+    width: auto;
+    min-width: 177.78%;
+    transform: translate(-50%, -50%);
+  }
+
+  .os-camera--counter {
+    transform: translate(-55.2%, -50%) scale(1.22);
+  }
+
+  .os-camera--rack {
+    transform: translate(-50%, -50%) scale(1.0);
+  }
+
+  .os-camera--rack .os-screen-rack-inner {
+    padding: 0 9cqi;
+  }
+
+  .os-camera--rack .os-rack-metrics {
+    gap: 3cqi;
+  }
+
+  .os-camera--phone {
+    transform: translate(-50%, -49%) scale(1.24);
+  }
+}
+
+/* =========================================================
+   TIMELINE / BEAT STEPPER & CONTROLS (Quiet, architectural)
+   ========================================================= */
+.os-beat-btn {
+  position: relative;
+  text-align: left;
+  padding: 10px 12px 12px;
+  border-top: 2px solid rgba(23, 33, 45, 0.14);
+  transition: border-color 200ms ease, background-color 200ms ease;
+  cursor: pointer;
+}
+
+.os-beat-btn:hover {
+  background-color: rgba(23, 33, 45, 0.035);
+}
+
+.os-beat-btn.is-past {
+  border-top-color: rgba(23, 75, 232, 0.45);
+}
+
+.os-beat-btn.is-current {
+  border-top-color: var(--os-cobalt);
+  background-color: rgba(23, 75, 232, 0.045);
+}
+
+/* Reduced-motion static triptych frames */
+.os-rm-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #ebe6dc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-shot,
+  .os-upstairs-focus,
+  .os-phone-msg,
+  .os-rack-glow,
+  .os-counter-btn {
+    transition: none !important;
+  }
+}
