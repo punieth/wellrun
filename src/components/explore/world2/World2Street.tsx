@@ -9,7 +9,7 @@ interface ShopStory {
   capabilities: string;
   /** Desktop pointer X center (%) aligned under each storefront on commercial-street.webp */
   desktopX: number;
-  /** Mobile horizontal pan (%) for close-up camera framing on a 220%-wide street canvas */
+  /** Mobile horizontal pan (%) for close-up camera framing on a 215%-wide street canvas */
   mobilePan: number;
 }
 
@@ -60,45 +60,74 @@ const SHOPS: ShopStory[] = [
   },
 ];
 
+const HEADER_OFFSET = 64;
+
 export default function World2Street() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const runwayRef = useRef<HTMLDivElement | null>(null);
+  const stickyRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
-  const [userLocked, setUserLocked] = useState(false);
-  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) setInView(true);
-      },
-      { threshold: 0.25 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView || userLocked) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
-    const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % SHOPS.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [inView, userLocked]);
+
+    let rafId = 0;
+
+    const syncFromScroll = () => {
+      rafId = 0;
+      const runway = runwayRef.current;
+      const sticky = stickyRef.current;
+      if (!runway || !sticky) return;
+
+      const scrollable = runway.offsetHeight - sticky.offsetHeight;
+      if (scrollable <= 16) return;
+
+      const rect = runway.getBoundingClientRect();
+      const scrolled = HEADER_OFFSET - rect.top;
+      const progress = Math.min(1, Math.max(0, scrolled / scrollable));
+      const nextIdx = Math.min(SHOPS.length - 1, Math.floor(progress * SHOPS.length));
+
+      setActive((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncFromScroll);
+      }
+    };
+
+    syncFromScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   const current = SHOPS[active] ?? SHOPS[0]!;
 
   const selectShop = (idx: number) => {
     setActive(idx);
-    setUserLocked(true);
+
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const runway = runwayRef.current;
+    const sticky = stickyRef.current;
+    if (reduced || !runway || !sticky) return;
+
+    const scrollable = runway.offsetHeight - sticky.offsetHeight;
+    if (scrollable <= 16) return;
+
+    const runwayTop = window.scrollY + runway.getBoundingClientRect().top;
+    const targetProgress = (idx + 0.5) / SHOPS.length;
+    const targetY = Math.max(0, runwayTop - HEADER_OFFSET + targetProgress * scrollable);
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
   return (
     <section
-      ref={sectionRef}
       id="capabilities"
       className="w2-street scroll-mt-16"
       aria-labelledby="w2-street-heading"
@@ -117,69 +146,78 @@ export default function World2Street() {
             where standard products fall short.
           </p>
         </div>
+      </div>
 
-        {/* Visual centrepiece: full-brightness floating street on desktop, camera-panned close-up on mobile */}
-        <div className="w2-street-stage" data-active-shop={current.id}>
-          <div className="w2-street-viewport">
-            <div
-              className="w2-street-track"
-              style={{ ['--mobile-pan' as string]: `-${current.mobilePan}%` }}
-            >
-              <img
-                src="/images/commercial-street.webp"
-                alt="Architectural scale model of an Indian commercial street showing a jewellery showroom, clothing boutique, salon, and furniture studio"
-                width="1251"
-                height="669"
-                loading="eager"
-                decoding="sync"
-                className="w2-street-img"
-              />
+      {/* Sticky scroll-driven runway: scrolling smoothly advances through all 4 establishments */}
+      <div ref={runwayRef} className="w2-street-runway">
+        <div ref={stickyRef} className="w2-street-sticky">
+          <div className="w2-wrap">
+            {/* Visual centrepiece: full-brightness floating street on desktop, camera-panned close-up on mobile */}
+            <div className="w2-street-stage" data-active-shop={current.id}>
+              <div className="w2-street-media">
+                <div className="w2-street-viewport">
+                  <div
+                    className="w2-street-track"
+                    style={{ ['--mobile-pan' as string]: `-${current.mobilePan}%` }}
+                  >
+                    <img
+                      src="/images/commercial-street.webp"
+                      alt="Architectural scale model of an Indian commercial street showing a jewellery showroom, clothing boutique, salon, and furniture studio"
+                      width="1251"
+                      height="669"
+                      loading="eager"
+                      decoding="sync"
+                      className="w2-street-img"
+                    />
+                  </div>
+                </div>
+
+                {/* Desktop subtle architectural pointer line aligned under the active storefront */}
+                <div className="w2-street-rail" aria-hidden="true">
+                  <div
+                    className="w2-street-indicator"
+                    style={{ left: `${current.desktopX}%` }}
+                  />
+                </div>
+              </div>
+
+              {/* Clean shop selector directly anchored beneath the street */}
+              <div className="w2-shop-nav" role="tablist" aria-label="Example Indian businesses">
+                {SHOPS.map((shop, idx) => {
+                  const isSelected = idx === active;
+                  return (
+                    <button
+                      key={shop.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      data-testid={`shop-tab-${shop.id}`}
+                      onClick={() => selectShop(idx)}
+                      className={`w2-shop-btn ${isSelected ? 'is-active' : ''}`}
+                    >
+                      <span className="w2-shop-full">{shop.label}</span>
+                      <span className="w2-shop-short">{shop.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          {/* Desktop subtle architectural pointer line aligned under the active storefront */}
-          <div className="w2-street-rail" aria-hidden="true">
-            <div
-              className="w2-street-indicator"
-              style={{ left: `${current.desktopX}%` }}
-            />
-          </div>
-
-          {/* Clean shop selector directly anchored beneath the street */}
-          <div className="w2-shop-nav" role="tablist" aria-label="Example Indian businesses">
-            {SHOPS.map((shop, idx) => {
-              const isSelected = idx === active;
-              return (
-                <button
-                  key={shop.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  data-testid={`shop-tab-${shop.id}`}
-                  onClick={() => selectShop(idx)}
-                  className={`w2-shop-btn ${isSelected ? 'is-active' : ''}`}
-                >
-                  <span className="w2-shop-full">{shop.label}</span>
-                  <span className="w2-shop-short">{shop.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Focused single-story readout paired with the active storefront */}
-        <div className="w2-street-story" role="tabpanel" aria-live="polite">
-          <div className="w2-story-main">
-            <h3 className="w2-story-title">{current.headline}</h3>
-            <p className="w2-story-body">{current.detail}</p>
-          </div>
-          <div className="w2-story-meta">
-            <span className="w2-story-meta-label">What we apply here</span>
-            <p className="w2-story-meta-val">{current.capabilities}</p>
-            <p className="w2-story-note">
-              The same capabilities apply across trading, manufacturing, retail, and service
-              businesses.
-            </p>
+            {/* Focused single-story readout paired with the active storefront */}
+            <div className="w2-street-story" role="tabpanel" aria-live="polite">
+              <div className="w2-story-main">
+                <h3 className="w2-story-title">{current.headline}</h3>
+                <p className="w2-story-body">{current.detail}</p>
+              </div>
+              <div className="w2-story-meta">
+                <span className="w2-story-meta-label">What we apply here</span>
+                <p className="w2-story-meta-val">{current.capabilities}</p>
+                <p className="w2-story-note">
+                  The same capabilities apply across trading, manufacturing, retail, and service
+                  businesses.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

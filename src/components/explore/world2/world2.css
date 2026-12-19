@@ -180,10 +180,10 @@
   max-width: 44ch;
 }
 
-/* 3. Capabilities — Living Indian Commercial Street */
+/* 3. Capabilities — Living Indian Commercial Street (Sticky Scroll-Driven) */
 .w2-street {
   background: #F2F2EA;
-  padding: 52px 0 56px;
+  padding: 52px 0 0;
 }
 
 .w2-street-head {
@@ -193,8 +193,28 @@
   align-items: end;
 }
 
+.w2-street-runway {
+  position: relative;
+  min-height: 270svh;
+}
+
+.w2-street-sticky {
+  position: sticky;
+  top: 64px;
+  min-height: calc(100svh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0 36px;
+}
+
 .w2-street-stage {
-  margin-top: 24px;
+  margin-top: 0;
+}
+
+.w2-street-media {
+  width: 100%;
+  margin: 0 auto;
 }
 
 /* Mobile-first panning architectural close-up viewport (keeps full miniature detail on 320-430px phones) */
@@ -327,16 +347,30 @@
   color: #4A5568;
 }
 
-/* 4. Long-Term Partnership — Pixel-Locked Evolving Corner Business */
+/* 4. Long-Term Partnership — Pixel-Locked Evolving Corner Business (Sticky Scroll-Driven) */
 .w2-evo {
   background: #EAEAE0;
-  padding: 52px 0 56px;
+  padding: 0;
+}
+
+.w2-evo-runway {
+  position: relative;
+  min-height: 225svh;
+}
+
+.w2-evo-sticky {
+  position: sticky;
+  top: 64px;
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 24px 0 32px;
 }
 
 .w2-evo-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -443,10 +477,10 @@
 }
 
 .w2-evo-readout {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid rgba(23, 33, 45, 0.14);
-  min-height: 138px;
+  min-height: 120px;
 }
 
 .w2-evo-stage-tag {
@@ -588,6 +622,10 @@
 }
 
 @media (min-width: 768px) {
+  .w2-street-media {
+    max-width: min(100%, 960px, calc(46svh * 1.87));
+  }
+
   .w2-street-viewport {
     width: 100%;
     margin-left: 0;
@@ -621,7 +659,8 @@
   }
 
   .w2-shop-nav {
-    margin-top: 0;
+    max-width: min(100%, 960px, calc(46svh * 1.87));
+    margin: 0 auto;
     border-bottom: 0;
   }
 
@@ -678,7 +717,11 @@
   }
 
   .w2-street {
-    padding: 76px 0 80px;
+    padding: 72px 0 0;
+  }
+
+  .w2-street-sticky {
+    padding: 24px 0 44px;
   }
 
   .w2-street-head {
@@ -687,8 +730,8 @@
   }
 
   .w2-street-story {
-    margin-top: 26px;
-    padding-top: 24px;
+    margin-top: 22px;
+    padding-top: 20px;
     border-top: 1px solid rgba(23, 33, 45, 0.12);
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
     gap: 48px;
@@ -703,12 +746,22 @@
   }
 
   .w2-evo {
-    padding: 80px 0 84px;
+    padding: 0;
+  }
+
+  .w2-evo-sticky {
+    padding: 36px 0 44px;
   }
 
   .w2-evo-grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: 56px;
+  }
+
+  .w2-evo-readout {
+    margin-top: 22px;
+    padding-top: 18px;
+    min-height: 138px;
   }
 
   .w2-close {
@@ -759,6 +812,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .w2-street-runway,
+  .w2-evo-runway {
+    min-height: auto;
+  }
+
+  .w2-street-sticky,
+  .w2-evo-sticky {
+    position: static;
+    min-height: auto;
+  }
+
   .w2-street-track,
   .w2-street-indicator,
   .w2-evo-s2,
